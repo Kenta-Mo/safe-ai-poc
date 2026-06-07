@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <!-- Service Cloud アプリケーションページ / ユーティリティバー -->
+    <types>
+        <members>LightningService_UtilityBar</members>
+        <members>ContactCenter_UtilityBar</members>
+        <members>CrisisCenter_UtilityBar</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <!-- サービスコンソール アプリ定義 -->
+    <types>
+        <members>standard__ServiceConsole</members>
+        <members>standard__LightningService</members>
+        <members>standard__Service</members>
+        <name>CustomApplication</name>
+    </types>
+
+    <!-- Service Cloud レコード詳細レイアウト -->
+    <types>
+        <members>Case-Case Layout</members>
+        <members>Case-Case (Support) Layout</members>
+        <members>Case-Case (Sales) Layout</members>
+        <members>Case-Case (Marketing) Layout</members>
+        <members>CaseClose-Close Case Layout</members>
+        <members>CaseMilestone-Case Milestone Layout</members>
+        <members>Contact-Contact Layout</members>
+        <members>Contact-Contact (Support) Layout</members>
+        <members>Contact-Contact (Sales) Layout</members>
+        <members>Account-Account Layout</members>
+        <members>Account-Account (Support) Layout</members>
+        <members>Entitlement-Entitlement Layout</members>
+        <members>ServiceContract-Service Contract Layout</members>
+        <members>WorkOrder-Work Order Layout</members>
+        <members>WorkOrderLineItem-Work Order Line Item Layout</members>
+        <members>Solution-Solution Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <!-- Service Cloud 標準オブジェクト定義 -->
+    <types>
+        <members>Case</members>
+        <members>Contact</members>
+        <members>Account</members>
+        <members>Entitlement</members>
+        <members>ServiceContract</members>
+        <members>WorkOrder</members>
+        <members>WorkOrderLineItem</members>
+        <members>Solution</members>
+        <name>CustomObject</name>
+    </types>
+
+    <!-- Service Cloud 関連プロファイル -->
+    <types>
+        <members>Admin</members>
+        <members>Standard</members>
+        <members>Custom%3A Support Profile</members>
+        <members>Custom%3A Sales Profile</members>
+        <name>Profile</name>
+    </types>
+
+    <!-- カスタム LWC コンポーネント -->
+    <types>
+        <members>*</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <!-- Service Cloud 関連 Apex クラス -->
+    <types>
+        <members>*</members>
+        <name>ApexClass</name>
+    </types>
+
+    <version>66.0</version>
+</Package>
