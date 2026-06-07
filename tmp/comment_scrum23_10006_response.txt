@@ -1,0 +1,18 @@
+対応しました。
+
+対応内容:
+- SCRUM-23の説明文のStatus部分を見直しました。
+- 説明文のStatusは固定の「AI草案」ではなく、Jira実Statusを正として判定する形式に変更しました。
+- 現在のJira実Statusと、そこから算出したPOCレビューStatusを説明文に併記するようにしました。
+- Jira Statusが「AI作業中」のIssueを検出し、コメントをAI作業入力として取得する scripts/atlassian/process_ai_work_items.py を追加しました。
+
+今回の動作確認:
+- AI作業中のIssueとしてSCRUM-23を検出できました。
+- 最新コメント10006を取得し、AI作業対象としてJSONに出力できました。
+- 出力先: tmp/jira_ai_work_items.json
+
+運用イメージ:
+- 手動起動の場合: python scripts/atlassian/process_ai_work_items.py
+- ポーリング起動の場合: 上記スクリプトを定期実行し、AI作業中のIssueを検出して作業対象にします。
+
+この対応後、SCRUM-23をSM・POチェックへ更新します。

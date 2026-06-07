@@ -1,0 +1,31 @@
+{
+  "feature": "SCRUM-18",
+  "created": [],
+  "updatedExisting": [
+    {
+      "storyId": "S-011-001",
+      "key": "SCRUM-28",
+      "summary": "S-011-001 Jiraコメントから修正指示を構造化できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-28"
+    },
+    {
+      "storyId": "S-011-002",
+      "key": "SCRUM-29",
+      "summary": "S-011-002 修正指示から更新案を生成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-29"
+    },
+    {
+      "storyId": "S-011-003",
+      "key": "SCRUM-30",
+      "summary": "S-011-003 更新前後の差分を確認できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-30"
+    },
+    {
+      "storyId": "S-011-004",
+      "key": "SCRUM-31",
+      "summary": "S-011-004 承認された更新案をJiraへ反映できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-31"
+    }
+  ],
+  "linkedExisting": []
+}

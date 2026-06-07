@@ -1,0 +1,43 @@
+{
+  "feature": "SCRUM-17",
+  "created": [],
+  "updatedExisting": [
+    {
+      "storyId": "S-010-001",
+      "key": "SCRUM-22",
+      "summary": "S-010-001 AI草案Featureのレビュー対象一覧を取得できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-22"
+    },
+    {
+      "storyId": "S-010-002",
+      "key": "SCRUM-23",
+      "summary": "S-010-002 AI草案FeatureのレビューStatusを読み取れる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-23"
+    },
+    {
+      "storyId": "S-010-003",
+      "key": "SCRUM-24",
+      "summary": "S-010-003 JiraコメントからPO / SMの指摘を取得できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-24"
+    },
+    {
+      "storyId": "S-010-004",
+      "key": "SCRUM-25",
+      "summary": "S-010-004 PO / SMレビュー結果とStatus履歴を一覧JSONに出力できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-25"
+    },
+    {
+      "storyId": "S-010-005",
+      "key": "SCRUM-26",
+      "summary": "S-010-005 PO / SM指摘があるAI草案を再作業対象として抽出できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-26"
+    },
+    {
+      "storyId": "S-010-006",
+      "key": "SCRUM-27",
+      "summary": "S-010-006 完了StatusのAI草案を追加対応不要として判別できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-27"
+    }
+  ],
+  "linkedExisting": []
+}

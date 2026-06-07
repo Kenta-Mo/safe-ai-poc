@@ -1,0 +1,732 @@
+{
+  "projectKey": "SCRUM",
+  "total": 14,
+  "counts": {
+    "aiDraft": 11,
+    "inReview": 0,
+    "needsFix": 1,
+    "backlogReady": 2
+  },
+  "items": [
+    {
+      "key": "SCRUM-8",
+      "featureId": "F-001",
+      "summary": "F-001 USMからPI計画に使えるFeature候補を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:26.933+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-8"
+    },
+    {
+      "key": "SCRUM-9",
+      "featureId": "F-002",
+      "summary": "F-002 Featureから見積可能なStory / Task候補を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:28.017+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-9"
+    },
+    {
+      "key": "SCRUM-10",
+      "featureId": "F-003",
+      "summary": "F-003 Storyに受け入れ基準と完了条件を付与できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:28.941+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-10"
+    },
+    {
+      "key": "SCRUM-11",
+      "featureId": "F-004",
+      "summary": "F-004 機能追加時の影響調査観点を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:29.892+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-11"
+    },
+    {
+      "key": "SCRUM-12",
+      "featureId": "F-005",
+      "summary": "F-005 Storyから仕様書の作成・更新観点を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:30.889+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-12"
+    },
+    {
+      "key": "SCRUM-13",
+      "featureId": "F-006",
+      "summary": "F-006 Storyから実装方針と実装タスク候補を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:31.863+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-13"
+    },
+    {
+      "key": "SCRUM-14",
+      "featureId": "F-007",
+      "summary": "F-007 Storyからテスト観点とテストケース候補を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:32.803+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-14"
+    },
+    {
+      "key": "SCRUM-15",
+      "featureId": "F-008",
+      "summary": "F-008 テスト結果から修正Taskと確認観点を作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:33.781+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-15"
+    },
+    {
+      "key": "SCRUM-16",
+      "featureId": "F-009",
+      "summary": "F-009 AI生成バックログをJiraへAI草案として登録できる",
+      "jiraStatus": "完了",
+      "jiraReviewStatus": "Backlog Ready",
+      "recommendedAction": "noAction",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "backlogReady",
+      "updated": "2026-06-07T21:26:34.742+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [
+        {
+          "created": "2026-06-07T20:59:43.652+0900",
+          "author": "望月賢太",
+          "from": "To Do",
+          "to": "完了"
+        }
+      ],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-16"
+    },
+    {
+      "key": "SCRUM-17",
+      "featureId": "F-010",
+      "summary": "F-010 Jira上のAI草案をPO / SMがレビューして承認・差し戻しできる",
+      "jiraStatus": "完了",
+      "jiraReviewStatus": "Backlog Ready",
+      "recommendedAction": "noAction",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "backlogReady",
+      "updated": "2026-06-07T21:46:47.921+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [
+        {
+          "created": "2026-06-07T21:23:12.785+0900",
+          "author": "望月賢太",
+          "from": "To Do",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-07T21:27:15.437+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-07T21:28:07.695+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "完了"
+        }
+      ],
+      "commentCount": 2,
+      "comments": [
+        {
+          "id": "10022",
+          "author": "望月賢太",
+          "created": "2026-06-07T21:23:53.131+0900",
+          "updated": "2026-06-07T21:23:53.131+0900",
+          "bodyText": "説明のstatus見直して。他にもstatusの見直しが必要なものがないか確認して。必要に応じて対応して。"
+        },
+        {
+          "id": "10024",
+          "author": "望月賢太",
+          "created": "2026-06-07T21:27:01.575+0900",
+          "updated": "2026-06-07T21:27:01.575+0900",
+          "bodyText": "対応しました。\n対応内容:\n- Feature説明のStatus表記を見直しました。\n- 固定の「JiraレビューStatus: AI草案」ではなく、Jira実Statusを正として判定する形式に変更しました。\n- Feature説明に以下を追加しました。\n  - 現在のJira実Status\n  - POCレビューStatus\n  - recommendedAction\nあわせて見直した箇所:\n- Story説明側はすでにJira実Status基準になっているため、その方針を維持しました。\n- docs/3_feature_list.md のF-010周辺に残っていたPOC独自Statusだけに見える表現を見直しました。\n- Jira実Statusは To Do、担当検討中、AI作業中、SM・POチェック、完了 として扱うことを明確にしました。\n- 完了のIssueはrecommendedAction=noActionとして、AIが追加作業しない扱いにしました。\nこの対応後、SCRUM-17をSM・POチェックへ更新します。"
+        }
+      ],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-17"
+    },
+    {
+      "key": "SCRUM-18",
+      "featureId": "F-011",
+      "summary": "F-011 PO / SMの指摘を取り込んでAI草案を改善できる",
+      "jiraStatus": "AI作業中",
+      "jiraReviewStatus": "AI作業中",
+      "recommendedAction": "workRequired",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "needsFix",
+      "updated": "2026-06-07T21:46:48.911+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [
+        {
+          "created": "2026-06-07T21:42:27.522+0900",
+          "author": "望月賢太",
+          "from": "To Do",
+          "to": "AI作業中"
+        }
+      ],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-18"
+    },
+    {
+      "key": "SCRUM-19",
+      "featureId": "F-012",
+      "summary": "F-012 AI変換からBacklog Readyまでの根拠を追跡できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:37.699+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-19"
+    },
+    {
+      "key": "SCRUM-20",
+      "featureId": "F-013",
+      "summary": "F-013 Confluence入力を起点にAI変換を開始できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:38.662+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-20"
+    },
+    {
+      "key": "SCRUM-21",
+      "featureId": "F-014",
+      "summary": "F-014 Retrospective / I&Aから改善バックログを作成できる",
+      "jiraStatus": "To Do",
+      "jiraReviewStatus": "AI草案",
+      "recommendedAction": "keepDraft",
+      "descriptionReviewStatus": "Jira実Statusを正として判定",
+      "classification": "aiDraft",
+      "updated": "2026-06-07T21:26:39.555+0900",
+      "labels": [
+        "ai-draft",
+        "ai-poc",
+        "feature-list",
+        "usm"
+      ],
+      "availableTransitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "担当検討中",
+          "to": "担当検討中"
+        },
+        {
+          "id": "31",
+          "name": "AI作業中",
+          "to": "AI作業中"
+        },
+        {
+          "id": "41",
+          "name": "SM・POチェック",
+          "to": "SM・POチェック"
+        },
+        {
+          "id": "51",
+          "name": "完了",
+          "to": "完了"
+        }
+      ],
+      "statusHistory": [],
+      "commentCount": 0,
+      "comments": [],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-21"
+    }
+  ]
+}

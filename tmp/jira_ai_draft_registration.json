@@ -1,0 +1,96 @@
+{
+  "dryRun": false,
+  "sourceFile": "docs/3_feature_list.md",
+  "projectKey": "SCRUM",
+  "issueType": "Feature",
+  "created": [],
+  "updatedExisting": [
+    {
+      "featureId": "F-001",
+      "key": "SCRUM-8",
+      "summary": "F-001 USMからPI計画に使えるFeature候補を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-8"
+    },
+    {
+      "featureId": "F-002",
+      "key": "SCRUM-9",
+      "summary": "F-002 Featureから見積可能なStory / Task候補を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-9"
+    },
+    {
+      "featureId": "F-003",
+      "key": "SCRUM-10",
+      "summary": "F-003 Storyに受け入れ基準と完了条件を付与できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-10"
+    },
+    {
+      "featureId": "F-004",
+      "key": "SCRUM-11",
+      "summary": "F-004 機能追加時の影響調査観点を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-11"
+    },
+    {
+      "featureId": "F-005",
+      "key": "SCRUM-12",
+      "summary": "F-005 Storyから仕様書の作成・更新観点を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-12"
+    },
+    {
+      "featureId": "F-006",
+      "key": "SCRUM-13",
+      "summary": "F-006 Storyから実装方針と実装タスク候補を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-13"
+    },
+    {
+      "featureId": "F-007",
+      "key": "SCRUM-14",
+      "summary": "F-007 Storyからテスト観点とテストケース候補を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-14"
+    },
+    {
+      "featureId": "F-008",
+      "key": "SCRUM-15",
+      "summary": "F-008 テスト結果から修正Taskと確認観点を作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-15"
+    },
+    {
+      "featureId": "F-009",
+      "key": "SCRUM-16",
+      "summary": "F-009 AI生成バックログをJiraへAI草案として登録できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-16"
+    },
+    {
+      "featureId": "F-010",
+      "key": "SCRUM-17",
+      "summary": "F-010 Jira上のAI草案をPO / SMがレビューして承認・差し戻しできる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-17"
+    },
+    {
+      "featureId": "F-011",
+      "key": "SCRUM-18",
+      "summary": "F-011 PO / SMの指摘を取り込んでAI草案を改善できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-18"
+    },
+    {
+      "featureId": "F-012",
+      "key": "SCRUM-19",
+      "summary": "F-012 AI変換からBacklog Readyまでの根拠を追跡できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-19"
+    },
+    {
+      "featureId": "F-013",
+      "key": "SCRUM-20",
+      "summary": "F-013 Confluence入力を起点にAI変換を開始できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-20"
+    },
+    {
+      "featureId": "F-014",
+      "key": "SCRUM-21",
+      "summary": "F-014 Retrospective / I&Aから改善バックログを作成できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-21"
+    }
+  ],
+  "skippedExisting": [],
+  "wouldCreate": [],
+  "wouldUpdate": []
+}

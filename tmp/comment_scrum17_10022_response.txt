@@ -1,0 +1,17 @@
+対応しました。
+
+対応内容:
+- Feature説明のStatus表記を見直しました。
+- 固定の「JiraレビューStatus: AI草案」ではなく、Jira実Statusを正として判定する形式に変更しました。
+- Feature説明に以下を追加しました。
+  - 現在のJira実Status
+  - POCレビューStatus
+  - recommendedAction
+
+あわせて見直した箇所:
+- Story説明側はすでにJira実Status基準になっているため、その方針を維持しました。
+- docs/3_feature_list.md のF-010周辺に残っていたPOC独自Statusだけに見える表現を見直しました。
+- Jira実Statusは To Do、担当検討中、AI作業中、SM・POチェック、完了 として扱うことを明確にしました。
+- 完了のIssueはrecommendedAction=noActionとして、AIが追加作業しない扱いにしました。
+
+この対応後、SCRUM-17をSM・POチェックへ更新します。

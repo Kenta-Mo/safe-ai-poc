@@ -1,0 +1,12 @@
+対応しました。
+
+指摘どおり、旧名称と説明では「Backlog Ready」と「Refinement対象」の関係が曖昧でした。
+
+対応内容:
+- ストーリー名を見直しました。
+- 旧: Backlog ReadyのAI草案をRefinement対象として判別できる
+- 新: 完了StatusのAI草案をBacklog Ready候補として抽出できる
+- 説明も、Jira実Statusの「完了」をBacklog Ready候補として扱う内容に変更しました。
+- SM・POチェック中と完了を区別し、完了したIssueだけを対象にする前提を明確にしました。
+
+この対応後、SCRUM-27をSM・POチェックへ更新します。

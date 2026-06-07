@@ -1,0 +1,108 @@
+{
+  "id": "65838",
+  "type": "whiteboard",
+  "parentId": "131172",
+  "title": "Untitled whiteboard 2026-06-07",
+  "parentType": "page",
+  "position": 1138,
+  "authorId": "712020:2b0a956e-c94a-4e10-a116-e3e15daf3523",
+  "ownerId": "712020:2b0a956e-c94a-4e10-a116-e3e15daf3523",
+  "createdAt": 1780800928822,
+  "version": {
+    "number": 5,
+    "message": "",
+    "minorEdit": false,
+    "authorId": "712020:2b0a956e-c94a-4e10-a116-e3e15daf3523",
+    "createdAt": "2026-06-07T05:21:51.530Z"
+  },
+  "status": "current",
+  "spaceId": "131075",
+  "collaborators": [
+    {
+      "accountId": "712020:2b0a956e-c94a-4e10-a116-e3e15daf3523"
+    }
+  ],
+  "directChildren": {
+    "results": [],
+    "meta": {
+      "hasMore": false
+    },
+    "_links": {
+      "self": "/api/v2/whiteboards/65838/direct-children"
+    }
+  },
+  "operations": {
+    "results": [
+      {
+        "operation": "read",
+        "targetType": "whiteboard"
+      },
+      {
+        "operation": "update",
+        "targetType": "whiteboard"
+      },
+      {
+        "operation": "delete",
+        "targetType": "whiteboard"
+      },
+      {
+        "operation": "clear_permissions",
+        "targetType": "whiteboard"
+      },
+      {
+        "operation": "view_analytics",
+        "targetType": "whiteboard"
+      },
+      {
+        "operation": "create",
+        "targetType": "database"
+      },
+      {
+        "operation": "create",
+        "targetType": "folder"
+      },
+      {
+        "operation": "create",
+        "targetType": "slide"
+      },
+      {
+        "operation": "create",
+        "targetType": "comment"
+      },
+      {
+        "operation": "create",
+        "targetType": "page"
+      },
+      {
+        "operation": "create",
+        "targetType": "embed"
+      },
+      {
+        "operation": "create",
+        "targetType": "whiteboard"
+      }
+    ],
+    "meta": {
+      "hasMore": false
+    },
+    "_links": {
+      "self": "/api/v2/whiteboards/65838/operations"
+    }
+  },
+  "properties": {
+    "results": [],
+    "meta": {
+      "hasMore": false
+    },
+    "_links": {
+      "self": "/api/v2/whiteboards/65838/properties"
+    }
+  },
+  "_links": {
+    "editui": "/spaces/~7120202b0a956ec94a4e10a116e3e15daf3523/whiteboard/65838",
+    "webui": "/spaces/~7120202b0a956ec94a4e10a116e3e15daf3523/whiteboard/65838",
+    "edituiv2": "/spaces/~7120202b0a956ec94a4e10a116e3e15daf3523/whiteboard/65838",
+    "tinyui": "/x/LgEB",
+    "base": "https://1996kenta0510.atlassian.net/wiki"
+  }
+}

@@ -1,0 +1,25 @@
+対応しました。
+
+対応内容:
+- S-011-001「Jiraコメントから修正指示を構造化できる」の実装入口を追加しました。
+- scripts/atlassian/structure_review_instructions.py を追加しました。
+- process_ai_work_items.py が出力する tmp/jira_ai_work_items.json を入力にして、最新コメントを構造化します。
+
+出力項目:
+- issueKey
+- sourceCommentId
+- target
+- instructionType
+- instruction
+- recommendedUpdateHint
+- statusHistory
+- recommendedAction
+
+出力先:
+- tmp/jira_structured_review_instructions.json
+
+確認結果:
+- 現在AI作業中のIssueが0件だったため、構造化対象は0件でした。
+- 空入力でも正常にJSON出力できることを確認しました。
+
+次は、S-011-002「修正指示から更新案を生成できる」に進めます。

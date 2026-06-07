@@ -1,0 +1,16 @@
+対応しました。
+
+結論:
+- 追加で独自の証跡テーブルを作るより、JiraのStatus更新履歴を証跡として使う方針にします。
+
+対応内容:
+- Jira changelogからStatus更新履歴を取得する共通処理を追加しました。
+- review_ai_draft_backlog.py の出力JSONに statusHistory を追加しました。
+- process_ai_work_items.py の出力JSONにも statusHistory を追加しました。
+- S-010-004の名称と説明を「PO / SMレビュー結果とStatus履歴を一覧JSONに出力できる」に見直しました。
+
+確認結果:
+- SCRUM-25のStatus履歴として、To Do → AI作業中 → SM・POチェック → AI作業中 の履歴を取得できました。
+- 出力先: tmp/jira_ai_work_items.json
+
+この対応後、対象IssueをSM・POチェックへ更新します。

@@ -1,0 +1,15 @@
+対応しました。
+
+対応内容:
+- 作業完了時のStatus更新対象をSCRUM-23固定にしないように見直しました。
+- AI作業中のIssueをJiraから動的に検索し、検出されたIssueを対象にSM・POチェックへ更新する scripts/atlassian/complete_ai_work_items.py を追加しました。
+- POCの現在運用は「手動起動」です。
+- ポーリング起動は次段階で、同じ process_ai_work_items.py を定期実行する形にします。
+
+今回の運用整理:
+- 作業開始: Jiraで対象IssueをAI作業中にする
+- AI作業取得: python scripts/atlassian/process_ai_work_items.py
+- 作業完了: python scripts/atlassian/complete_ai_work_items.py
+- 完了後Status: 検出された各IssueをSM・POチェックへ更新
+
+この対応後、現在AI作業中のIssueをSM・POチェックへ更新します。

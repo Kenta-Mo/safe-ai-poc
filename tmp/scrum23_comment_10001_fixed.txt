@@ -1,0 +1,22 @@
+対応済み:
+Jiraで利用可能な実Statusを確認しました。
+
+利用可能Status:
+- To Do
+- 担当検討中
+- AI作業中
+- SM・POチェック
+- 完了
+
+対応内容:
+review_ai_draft_backlog.py は、Description上の独自Statusではなく、Jira実Statusを主にしてPOC用レビューStatusへマッピングするよう修正しました。
+
+出力JSONには以下を含めています。
+- jiraStatus
+- jiraReviewStatus
+- descriptionReviewStatus
+- availableTransitions
+
+文字化け対策:
+今後のJiraコメント投稿・更新は scripts/atlassian/jira_comment.py を使い、UTF-8の本文ファイルから送信します。
+PowerShell上に日本語本文を直接書く方式は使わないようにします。

@@ -1,0 +1,13 @@
+対応しました。
+
+対応内容:
+- F-010 Story登録・更新用の scripts/atlassian/register_f010_stories.py を追加しました。
+- S-010-001〜S-010-006 の説明をUTF-8ファイルから再生成して上書き更新しました。
+- JiraのStatus更新用に scripts/atlassian/jira_transition.py を追加しました。
+- 作業完了時に対象Issueを SM・POチェック へ遷移できるようにしました。
+
+再発防止:
+- Jiraの説明文やコメント本文は、PowerShell上に日本語を直接書かず、UTF-8ファイルまたはMarkdownから読み取って送信します。
+- F-010 Storyを再登録・更新する場合は register_f010_stories.py を使います。
+
+この対応後、SCRUM-23 は SM・POチェック に更新します。

@@ -1,0 +1,13 @@
+対応しました。
+
+結論:
+- このストーリーで構築する処理は、AI作業中のIssueを検出してコメントを作業入力として取得する処理です。
+- 追加で大きな処理を作るのではなく、既存の process_ai_work_items.py をこのストーリーの実装対象として位置づけます。
+
+対応内容:
+- process_ai_work_items.py で Jira実Status = AI作業中 のIssueを抽出できます。
+- 最新コメントを latestUserComment として保持できます。
+- 全コメントとStatus履歴もJSONに出力できます。
+- 作業完了後は complete_ai_work_items.py で対象Issueを動的にSM・POチェックへ戻せます。
+
+この対応後、対象IssueをSM・POチェックへ更新します。

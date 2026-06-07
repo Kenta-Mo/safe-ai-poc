@@ -1,0 +1,16 @@
+対応しました。
+
+対応内容:
+- 「完了」はAIが追加作業しない扱いにしました。
+- Jira実Statusが完了の場合、reviewStatusはBacklog Ready、recommendedActionはnoActionとして出力するようにしました。
+- AI作業中の場合だけrecommendedActionをworkRequiredとして扱います。
+- S-010-006の名前と説明も見直しました。
+
+新しいストーリー名:
+S-010-006 完了StatusのAI草案を追加対応不要として判別できる
+
+補足:
+- 完了Issueは証跡としてStatus履歴に残します。
+- 完了Issueに対してAIが再作業、再生成、コメント取り込みを行う必要はありません。
+
+この対応後、SCRUM-27をSM・POチェックへ更新します。
