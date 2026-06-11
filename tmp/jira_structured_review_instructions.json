@@ -1,5 +1,120 @@
 {
   "sourceFile": "tmp/jira_ai_work_items.json",
-  "total": 0,
-  "instructions": []
+  "total": 2,
+  "instructions": [
+    {
+      "issueKey": "SCRUM-28",
+      "issueSummary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
+      "issueType": "ストーリー",
+      "jiraStatus": "AI作業中",
+      "reviewStatus": "AI作業中",
+      "recommendedAction": "workRequired",
+      "sourceCommentId": "10077",
+      "sourceCommentCreated": "2026-06-11T23:49:09.322+0900",
+      "sourceCommentAuthor": "望月賢太",
+      "target": "qualityRule,implementation",
+      "instructionType": "quality_rule_update",
+      "instruction": "必ずテストコードを実装してテストするようにルールを追加して",
+      "recommendedUpdateHint": "コード変更時はテストコード追加/更新とテスト実行を必須にし、結果をJiraコメントへ残す。",
+      "statusHistory": [
+        {
+          "created": "2026-06-07T21:39:01.007+0900",
+          "author": "望月賢太",
+          "from": "To Do",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-07T21:49:41.911+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T22:47:39.114+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T22:49:55.208+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T22:55:58.869+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T23:28:25.518+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T23:38:19.040+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T23:48:44.805+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        }
+      ],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-28"
+    },
+    {
+      "issueKey": "SCRUM-29",
+      "issueSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
+      "issueType": "ストーリー",
+      "jiraStatus": "AI作業中",
+      "reviewStatus": "AI作業中",
+      "recommendedAction": "workRequired",
+      "sourceCommentId": "10078",
+      "sourceCommentCreated": "2026-06-11T23:51:18.395+0900",
+      "sourceCommentAuthor": "望月賢太",
+      "target": "subtask,implementation",
+      "instructionType": "subtask_registration",
+      "instruction": "サブタスク分解処理を使って実際にJiraに登録までしてみてほしい。どのチケットを題材にするかは考えて。",
+      "recommendedUpdateHint": "更新案のproposedSubtasksを親IssueのJira Subtaskとして登録し、重複登録を避ける。",
+      "statusHistory": [
+        {
+          "created": "2026-06-11T22:50:33.431+0900",
+          "author": "望月賢太",
+          "from": "To Do",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T22:55:59.170+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T23:29:38.101+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T23:38:19.089+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T23:51:23.584+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        }
+      ],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-29"
+    }
+  ]
 }

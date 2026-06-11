@@ -1,0 +1,18 @@
+対応しました。
+
+Status表記の見直し:
+- Jiraの実Statusは jiraStatus として出力します。
+- POC上の派生Statusは pocReviewStatus として出力します。
+- 後方互換のため reviewStatus も残しますが、今後確認すべき主項目は jiraStatus と pocReviewStatus です。
+
+補足:
+- 「AI草案」はJira実Statusではありません。
+- Jira実Statusが To Do のときに、POCレビューStatusとして AI草案 と判定します。
+- Jira上の実Statusは To Do、担当検討中、AI作業中、SM・POチェック、完了 です。
+
+差分確認処理:
+- scripts/atlassian/generate_update_diffs.py を追加しました。
+- tmp/jira_update_proposals.json から差分確認用の tmp/jira_update_diffs.json を生成できます。
+- 変更対象、変更理由、参照コメントID、reuseNotesを確認できます。
+
+この対応後、SCRUM-30をSM・POチェックへ更新します。

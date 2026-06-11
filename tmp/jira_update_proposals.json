@@ -1,0 +1,76 @@
+{
+  "instructionsFile": "tmp/jira_structured_review_instructions.json",
+  "similarCapabilitiesFile": "tmp/similar_capabilities.json",
+  "total": 2,
+  "proposals": [
+    {
+      "issueKey": "SCRUM-28",
+      "issueSummary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
+      "sourceCommentId": "10077",
+      "instructionType": "quality_rule_update",
+      "target": "qualityRule,implementation",
+      "instruction": "必ずテストコードを実装してテストするようにルールを追加して",
+      "approved": false,
+      "reuseNotes": [
+        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
+        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
+      ],
+      "proposalType": "quality_rule_update",
+      "proposedSummary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
+      "proposedDescription": "コード変更時はテストコードの追加/更新とテスト実行を必須とし、Jiraコメントへ確認結果を残す。",
+      "proposedAcceptanceCriteria": [
+        "共通ルールとしてテスト必須方針を定義できる。",
+        "F-011ワークフローの自動テストでルールを検証できる。",
+        "対応コメントに実行したテスト結果を記録できる。"
+      ],
+      "proposedSubtasks": [],
+      "changeReason": "PO / SMコメントで、テストコード実装とテスト実行を必須化するよう求められたため。"
+    },
+    {
+      "issueKey": "SCRUM-29",
+      "issueSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
+      "sourceCommentId": "10078",
+      "instructionType": "subtask_registration",
+      "target": "subtask,implementation",
+      "instruction": "サブタスク分解処理を使って実際にJiraに登録までしてみてほしい。どのチケットを題材にするかは考えて。",
+      "approved": false,
+      "reuseNotes": [
+        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
+        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
+      ],
+      "proposalType": "subtask_registration",
+      "proposedSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
+      "proposedDescription": "更新案JSONのproposedSubtasksを、親IssueのJira Subtaskとして登録する。 題材はサブタスク分解処理そのものを検証しやすいSCRUM-29とする。",
+      "proposedAcceptanceCriteria": [
+        "親Issueを選定できる。",
+        "proposedSubtasksからJira Subtaskを作成できる。",
+        "同じSummaryのSubtaskが既にある場合は重複登録しない。"
+      ],
+      "proposedSubtasks": [
+        {
+          "summary": "サブタスク候補からJira登録Payloadを作成する",
+          "description": "proposedSubtasksのsummaryとdescriptionをJira Subtaskの作成Payloadへ変換する。"
+        },
+        {
+          "summary": "既存Subtaskとの重複を確認する",
+          "description": "親Issueのsubtasksを取得し、同じSummaryのSubtaskは作成しない。"
+        },
+        {
+          "summary": "登録結果をJSONとJiraコメントに残す",
+          "description": "作成済み/スキップ済みのSubtaskをtmp配下のJSONとJiraコメントで確認できるようにする。"
+        }
+      ],
+      "changeReason": "PO / SMコメントで、サブタスク分解処理を実際にJira登録まで試すよう求められたため。"
+    }
+  ]
+}

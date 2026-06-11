@@ -80,6 +80,9 @@ def main() -> int:
                 "summary": fields.get("summary"),
                 "issueType": fields.get("issuetype", {}).get("name"),
                 "jiraStatus": fields.get("status", {}).get("name"),
+                "pocReviewStatus": ac.review_status_from_jira_status(
+                    fields.get("status", {}).get("name")
+                ),
                 "reviewStatus": ac.review_status_from_jira_status(
                     fields.get("status", {}).get("name")
                 ),

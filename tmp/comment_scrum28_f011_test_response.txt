@@ -1,0 +1,16 @@
+対応しました。
+
+テスト対応:
+- scripts/atlassian/test_f011_workflow.py を追加しました。
+- Jiraコメントの構造化、AI側対応コメントの除外、更新案のサブタスク候補生成、Statusマッピングをテスト対象にしました。
+
+確認結果:
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 4 tests OK
+- py_compile も通過しました。
+
+補足:
+- Jira APIを叩く部分は外部依存があるため、今回の自動テストでは純粋ロジックを対象にしています。
+- Jira疎通を含む確認は、process_ai_work_items.py から apply_approved_update_proposals.py まで通して実行済みです。
+
+この対応後、SCRUM-28をSM・POチェックへ更新します。

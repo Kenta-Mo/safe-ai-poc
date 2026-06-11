@@ -5,13 +5,13 @@
     {
       "storyId": "S-011-001",
       "key": "SCRUM-28",
-      "summary": "S-011-001 Jiraコメントから修正指示を構造化できる",
+      "summary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
       "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-28"
     },
     {
       "storyId": "S-011-002",
       "key": "SCRUM-29",
-      "summary": "S-011-002 修正指示から更新案を生成できる",
+      "summary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
       "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-29"
     },
     {

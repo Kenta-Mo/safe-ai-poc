@@ -1,0 +1,17 @@
+対応しました。
+
+サブタスク候補について:
+- AIが更新案JSON内に proposedSubtasks としてサブタスク候補を生成できるようにしました。
+- 現時点ではJiraのSub-taskとして直接作成せず、PO / SMレビュー前の候補として保持します。
+- 承認後にJiraへ登録する流れは、次の拡張対象にできます。
+
+生成される候補例:
+- 既存処理の類似機能を確認する
+- 不足処理を追加実装する
+- 更新案JSONと差分JSONを確認する
+
+確認結果:
+- tmp/jira_update_proposals.json に proposedSubtasks が出力されました。
+- tmp/jira_update_diffs.json に subtaskCandidates として差分確認できるようにしました。
+
+この対応後、SCRUM-29をSM・POチェックへ更新します。

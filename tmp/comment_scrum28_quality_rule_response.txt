@@ -1,0 +1,18 @@
+対応しました。
+
+ルール追加:
+- common.py に QUALITY_RULES を追加しました。
+- コード変更時はテストコードの追加/更新とテスト実行を必須にする方針を共通ルールとして定義しました。
+- 外部依存が強い処理は、純粋ロジックを切り出してテストし、疎通確認結果をJiraコメントへ残すルールにしました。
+
+実装側の反映:
+- structure_review_instructions.py で「テスト」「ルール」「必ず」を含むコメントを quality_rule_update として分類できるようにしました。
+- generate_update_proposals.py で品質ルール更新案を生成できるようにしました。
+- test_f011_workflow.py に品質ルール分類のテストを追加しました。
+
+確認結果:
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 7 tests OK
+- py_compile OK
+
+この対応後、SCRUM-28をSM・POチェックへ更新します。

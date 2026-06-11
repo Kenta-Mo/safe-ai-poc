@@ -146,6 +146,7 @@ def main() -> int:
                 "featureId": extract_feature_id(summary, description),
                 "summary": summary,
                 "jiraStatus": jira_status,
+                "pocReviewStatus": review_status,
                 "jiraReviewStatus": review_status,
                 "recommendedAction": ac.recommended_action_from_jira_status(jira_status),
                 "descriptionReviewStatus": description_review_status,

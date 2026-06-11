@@ -1,0 +1,37 @@
+{
+  "proposalsFile": "tmp/jira_update_proposals.json",
+  "approvalPolicy": {
+    "approved": true,
+    "requiredAnyOf": [
+      "approvedBy",
+      "approvalCommentId"
+    ],
+    "note": "PO / SM確認前の誤反映を防ぐため、approved=trueだけでなく承認メタ情報も必要です。"
+  },
+  "approvedCount": 0,
+  "appliedCount": 0,
+  "applied": [],
+  "skippedCount": 4,
+  "skipped": [
+    {
+      "issueKey": "SCRUM-28",
+      "sourceCommentId": "10069",
+      "reason": "approved is not true"
+    },
+    {
+      "issueKey": "SCRUM-29",
+      "sourceCommentId": "10070",
+      "reason": "approved is not true"
+    },
+    {
+      "issueKey": "SCRUM-30",
+      "sourceCommentId": "10071",
+      "reason": "approved is not true"
+    },
+    {
+      "issueKey": "SCRUM-31",
+      "sourceCommentId": "10072",
+      "reason": "approved is not true"
+    }
+  ]
+}

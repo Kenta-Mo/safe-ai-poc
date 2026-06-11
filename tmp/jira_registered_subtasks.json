@@ -1,0 +1,21 @@
+{
+  "parent": "SCRUM-29",
+  "proposalFile": "tmp/jira_update_proposals.json",
+  "createdCount": 0,
+  "created": [],
+  "skippedCount": 3,
+  "skipped": [
+    {
+      "summary": "サブタスク候補からJira登録Payloadを作成する",
+      "reason": "already exists"
+    },
+    {
+      "summary": "既存Subtaskとの重複を確認する",
+      "reason": "already exists"
+    },
+    {
+      "summary": "登録結果をJSONとJiraコメントに残す",
+      "reason": "already exists"
+    }
+  ]
+}

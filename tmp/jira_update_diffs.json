@@ -1,0 +1,176 @@
+{
+  "proposalsFile": "tmp/jira_update_proposals.json",
+  "total": 4,
+  "diffs": [
+    {
+      "issueKey": "SCRUM-28",
+      "issueSummary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
+      "sourceCommentId": "10069",
+      "proposalType": "general_update",
+      "approved": false,
+      "changeReason": "PO / SMコメントを更新案として扱うため。",
+      "changes": [
+        {
+          "field": "description",
+          "before": "JiraレビューStatus: Jira実Statusを正として判定\n現在のJira実Status: SM・POチェック\nPOCレビューStatus: SM・POチェック\nrecommendedAction: waitForReview\nStory ID: S-011-001\nRelated Feature: SCRUM-18 / F-011 PO / SMの指摘を取り込んでAI草案を改善できる\nRole: AI / 連携スクリプト\n目的: PO / SMの自然文コメントを、更新案生成に使える入力データへ変換したい\nStory\nJiraコメントをAI向け修正指示として構造化できる\n受け入れ基準\nAI作業中のIssueから最新のPO / SMコメントを取得できる。コメントをtarget、instructionType、instruction、sourceCommentId、recommendedUpdateHintに分解できる。対応コメントだけで作業指示がないIssueは構造化対象外にできる。構造化結果をJSONに出力できる。\nトレーサビリティ\nSource: docs/3_feature_list.md\nGenerated for F-011 story decomposition.\nLinked to SCRUM-18 by Relates issue link.",
+          "after": "コメント意図を反映した更新案を作成する。"
+        },
+        {
+          "field": "acceptanceCriteria",
+          "before": "See current Jira description.",
+          "after": [
+            "指摘内容を更新案として確認できる。",
+            "PO / SMが承認するまでJira本文へ反映しない。"
+          ]
+        }
+      ],
+      "reuseNotes": [
+        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
+        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
+      ],
+      "currentJiraStatus": "AI作業中"
+    },
+    {
+      "issueKey": "SCRUM-29",
+      "issueSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
+      "sourceCommentId": "10070",
+      "proposalType": "implementation_plan",
+      "approved": false,
+      "changeReason": "PO / SMコメントで、実装前の類似処理チェックと再利用性向上が求められたため。",
+      "changes": [
+        {
+          "field": "description",
+          "before": "JiraレビューStatus: Jira実Statusを正として判定\n現在のJira実Status: SM・POチェック\nPOCレビューStatus: SM・POチェック\nrecommendedAction: waitForReview\nStory ID: S-011-002\nRelated Feature: SCRUM-18 / F-011 PO / SMの指摘を取り込んでAI草案を改善できる\nRole: AI\n目的: PO / SMの指摘を反映した改善案を、Jira反映前に確認できる形で作りたい\nStory\n修正指示からFeature / Story / Taskの更新案を生成できる\n受け入れ基準\n実装前に既存スクリプトや共通処理の類似機能を確認できる。構造化された修正指示をもとにFeature、Story、Task候補、受け入れ基準の更新案を生成できる。元のJira本文は直接変更せず、approved=falseの更新案JSONとして保持できる。\nトレーサビリティ\nSource: docs/3_feature_list.md\nGenerated for F-011 story decomposition.\nLinked to SCRUM-18 by Relates issue link.",
+          "after": "実装前に既存処理を確認し、再利用可能な処理と追加実装が必要な処理を分ける。 既存のprocess_ai_work_items.py、structure_review_instructions.py、common.pyを優先して再利用する。"
+        },
+        {
+          "field": "acceptanceCriteria",
+          "before": "See current Jira description.",
+          "after": [
+            "既存処理で再利用できる箇所をJSONに出力できる。",
+            "不足している処理だけを追加実装対象として提案できる。",
+            "Jira本文は直接更新せず、更新案として保持できる。"
+          ]
+        },
+        {
+          "field": "subtaskCandidates",
+          "before": [],
+          "after": [
+            {
+              "summary": "既存処理の類似機能を確認する",
+              "description": "common.py、process_ai_work_items.py、structure_review_instructions.pyを優先して再利用可否を確認する。"
+            },
+            {
+              "summary": "不足処理を追加実装する",
+              "description": "既存処理で足りない処理だけを追加し、既存API/ADF/UTF-8共通処理を再利用する。"
+            },
+            {
+              "summary": "更新案JSONと差分JSONを確認する",
+              "description": "PO / SMレビュー前にJira本文へ直接反映せず、approved=falseの提案として確認する。"
+            }
+          ]
+        }
+      ],
+      "reuseNotes": [
+        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
+        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
+      ],
+      "currentJiraStatus": "AI作業中"
+    },
+    {
+      "issueKey": "SCRUM-30",
+      "issueSummary": "S-011-003 更新前後の差分を確認できる",
+      "sourceCommentId": "10071",
+      "proposalType": "implementation_plan",
+      "approved": false,
+      "changeReason": "PO / SMコメントで、実装前の類似処理チェックと再利用性向上が求められたため。",
+      "changes": [
+        {
+          "field": "description",
+          "before": "JiraレビューStatus: Jira実Statusを正として判定\n現在のJira実Status: SM・POチェック\nPOCレビューStatus: SM・POチェック\nrecommendedAction: waitForReview\nStory ID: S-011-003\nRelated Feature: SCRUM-18 / F-011 PO / SMの指摘を取り込んでAI草案を改善できる\nRole: PO / SM\n目的: AIがどこを直そうとしているか判断したい\nStory\n更新前後の差分を確認できる\n受け入れ基準\n現在のJira本文と更新案の差分を出力できる。変更対象、変更理由、参照コメントを確認できる。\nトレーサビリティ\nSource: docs/3_feature_list.md\nGenerated for F-011 story decomposition.\nLinked to SCRUM-18 by Relates issue link.",
+          "after": "実装前に既存処理を確認し、再利用可能な処理と追加実装が必要な処理を分ける。 既存のprocess_ai_work_items.py、structure_review_instructions.py、common.pyを優先して再利用する。"
+        },
+        {
+          "field": "acceptanceCriteria",
+          "before": "See current Jira description.",
+          "after": [
+            "既存処理で再利用できる箇所をJSONに出力できる。",
+            "不足している処理だけを追加実装対象として提案できる。",
+            "Jira本文は直接更新せず、更新案として保持できる。"
+          ]
+        },
+        {
+          "field": "subtaskCandidates",
+          "before": [],
+          "after": [
+            {
+              "summary": "既存処理の類似機能を確認する",
+              "description": "common.py、process_ai_work_items.py、structure_review_instructions.pyを優先して再利用可否を確認する。"
+            },
+            {
+              "summary": "不足処理を追加実装する",
+              "description": "既存処理で足りない処理だけを追加し、既存API/ADF/UTF-8共通処理を再利用する。"
+            },
+            {
+              "summary": "更新案JSONと差分JSONを確認する",
+              "description": "PO / SMレビュー前にJira本文へ直接反映せず、approved=falseの提案として確認する。"
+            }
+          ]
+        }
+      ],
+      "reuseNotes": [
+        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
+        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
+      ],
+      "currentJiraStatus": "AI作業中"
+    },
+    {
+      "issueKey": "SCRUM-31",
+      "issueSummary": "S-011-004 承認された更新案をJiraへ反映できる",
+      "sourceCommentId": "10072",
+      "proposalType": "general_update",
+      "approved": false,
+      "changeReason": "PO / SMコメントを更新案として扱うため。",
+      "changes": [
+        {
+          "field": "description",
+          "before": "JiraレビューStatus: Jira実Statusを正として判定\n現在のJira実Status: SM・POチェック\nPOCレビューStatus: SM・POチェック\nrecommendedAction: waitForReview\nStory ID: S-011-004\nRelated Feature: SCRUM-18 / F-011 PO / SMの指摘を取り込んでAI草案を改善できる\nRole: AI / 連携スクリプト\n目的: PO / SMが確認した更新案だけをJiraへ反映したい\nStory\n承認された更新案をJiraへ反映できる\n受け入れ基準\napproved=trueの更新案だけをJiraへ反映できる。反映後に対応コメントを投稿できる。対象IssueをSM・POチェックへ更新できる。\nトレーサビリティ\nSource: docs/3_feature_list.md\nGenerated for F-011 story decomposition.\nLinked to SCRUM-18 by Relates issue link.",
+          "after": "コメント意図を反映した更新案を作成する。"
+        },
+        {
+          "field": "acceptanceCriteria",
+          "before": "See current Jira description.",
+          "after": [
+            "指摘内容を更新案として確認できる。",
+            "PO / SMが承認するまでJira本文へ反映しない。"
+          ]
+        }
+      ],
+      "reuseNotes": [
+        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
+        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
+        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
+        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
+      ],
+      "currentJiraStatus": "AI作業中"
+    }
+  ]
+}

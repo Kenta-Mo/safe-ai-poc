@@ -34,6 +34,12 @@ JIRA_STATUS_TO_REVIEW_STATUS = {
     "完了": "Backlog Ready",
 }
 
+QUALITY_RULES = [
+    "コードを変更した場合は、対象ロジックのテストコードを追加または更新する。",
+    "Jiraへ対応完了コメントを返す前に、関連テストと構文チェックを実行する。",
+    "テストできない外部依存部分は、純粋ロジックを切り出してテストし、疎通確認結果をコメントに残す。",
+]
+
 
 def configure_stdio() -> None:
     if hasattr(sys.stdout, "reconfigure"):

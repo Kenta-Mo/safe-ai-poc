@@ -1,0 +1,12 @@
+対応しました。
+
+対応内容:
+- 既存の structure_review_instructions.py を拡張しました。
+- 「類似」「再利用」「既存機能」「既存処理」を含むコメントを、reuse_check_and_implementation として構造化できるようにしました。
+- 「対応しました」「対応済み」から始まるAI側の返答コメントは、作業指示として再取り込みしないようにしています。
+
+確認結果:
+- SCRUM-28のコメント10060を構造化できました。
+- 出力先: tmp/jira_structured_review_instructions.json
+
+この対応後、SCRUM-28をSM・POチェックへ更新します。
