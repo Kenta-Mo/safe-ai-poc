@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "Backlog Decomposition Workflow"
+  short_description: "Feature, Story, Taskに分解してから実装へ進む"
+  default_prompt: "Feature, Story, Taskに分解して、確認ポイントを示してから実装を進めて"

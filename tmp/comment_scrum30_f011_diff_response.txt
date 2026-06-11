@@ -1,0 +1,12 @@
+対応しました。
+
+差分確認処理:
+- scripts/atlassian/generate_update_diffs.py を拡張しました。
+- 現在のJira本文、Summary、Statusを取得し、更新案との差分を出力します。
+- サブタスク候補も subtaskCandidates として差分に含めます。
+
+確認結果:
+- tmp/jira_update_diffs.json を再生成しました。
+- 変更対象、変更理由、参照コメントID、現在のJira Status、サブタスク候補を確認できます。
+
+この対応後、SCRUM-30をSM・POチェックへ更新します。

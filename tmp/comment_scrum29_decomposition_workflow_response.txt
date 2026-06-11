@@ -1,0 +1,26 @@
+対応しました。
+
+ルール/スキル追加:
+- .codex/skills/backlog-decomposition-workflow/SKILL.md を追加しました。
+- 実装前に Feature / Story / Task の順で分解し、進捗と確認ポイントを示す手順を定義しました。
+- 判断が必要な箇所では、PO / SM / 業務担当者へ確認を依頼するゲートを明記しました。
+
+共通ルール追加:
+- common.py に DECOMPOSITION_RULES を追加しました。
+- Featureでは提供価値、対象工程、完了条件、影響範囲を整理します。
+- StoryではRole、求めるもの、理由、受け入れ基準を整理します。
+- Taskでは調査、設計、実装、テスト、Jira/Confluence反映、レビュー依頼に分けます。
+
+実装側の反映:
+- structure_review_instructions.py で、今回のコメントを decomposition_workflow_rule として分類できるようにしました。
+- generate_update_proposals.py で、分解ワークフローの更新案とSubtask候補を生成できるようにしました。
+
+確認結果:
+- tmp/jira_structured_review_instructions.json に decomposition_workflow_rule として出力されました。
+- tmp/jira_update_proposals.json に Feature / Story / Task 分解の提案が出力されました。
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 9 tests OK
+- py_compile OK
+- ローカルスキルの quick_validate OK
+
+この対応後、SCRUM-29をSM・POチェックへ更新します。

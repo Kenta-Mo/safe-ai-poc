@@ -20,6 +20,16 @@ import common as ac
 
 
 def instruction_type(comment: str) -> str:
+    if all(word in comment for word in ["フィーチャー", "ストーリー", "タスク"]) and any(
+        word in comment for word in ["分解", "ルール", "スキル"]
+    ):
+        return "decomposition_workflow_rule"
+    if "テスト" in comment and any(word in comment for word in ["ルール", "必ず", "毎回"]):
+        return "quality_rule_update"
+    if "サブタスク" in comment and any(word in comment for word in ["登録", "Jira", "作成"]):
+        return "subtask_registration"
+    if any(word in comment for word in ["類似", "再利用", "既存機能", "既存処理"]):
+        return "reuse_check_and_implementation"
     if any(word in comment for word in ["名前", "タイトル", "summary", "Summary"]):
         if any(word in comment for word in ["説明", "内容"]):
             return "rename_and_description_update"
@@ -37,6 +47,16 @@ def instruction_type(comment: str) -> str:
 
 def target_field(comment: str) -> str:
     targets: list[str] = []
+    if all(word in comment for word in ["フィーチャー", "ストーリー", "タスク"]) and any(
+        word in comment for word in ["分解", "ルール", "スキル"]
+    ):
+        targets.append("decompositionWorkflow")
+    if "テスト" in comment and any(word in comment for word in ["ルール", "必ず", "毎回"]):
+        targets.append("qualityRule")
+    if "サブタスク" in comment and any(word in comment for word in ["登録", "Jira", "作成"]):
+        targets.append("subtask")
+    if any(word in comment for word in ["類似", "再利用", "既存機能", "既存処理"]):
+        targets.append("reuse")
     if any(word in comment for word in ["名前", "タイトル", "summary", "Summary"]):
         targets.append("summary")
     if any(word in comment for word in ["説明", "内容", "わからない", "見直して"]):
@@ -56,6 +76,14 @@ def normalize_instruction(comment: str) -> str:
 
 
 def recommended_update_hint(kind: str, comment: str) -> str:
+    if kind == "decomposition_workflow_rule":
+        return "実装前にFeature、Story、Taskへ分解し、分解結果と進捗を提示して必要な確認ポイントで人にレビューを依頼する。"
+    if kind == "quality_rule_update":
+        return "コード変更時はテストコード追加/更新とテスト実行を必須にし、結果をJiraコメントへ残す。"
+    if kind == "subtask_registration":
+        return "更新案のproposedSubtasksを親IssueのJira Subtaskとして登録し、重複登録を避ける。"
+    if kind == "reuse_check_and_implementation":
+        return "実装前に既存スクリプトや共通処理を確認し、再利用できる処理と不足分を分けて更新案に含める。"
     if kind == "rename_and_description_update":
         return "Summaryと説明を、価値・対象Status・処理範囲が分かる表現に見直す。"
     if kind == "rename":
@@ -77,6 +105,9 @@ def structure_item(item: dict[str, Any]) -> dict[str, Any] | None:
         return None
 
     body = str(comment["bodyText"])
+    if body.strip().startswith(("対応しました", "対応済み")):
+        return None
+
     kind = instruction_type(body)
     return {
         "issueKey": item.get("key"),

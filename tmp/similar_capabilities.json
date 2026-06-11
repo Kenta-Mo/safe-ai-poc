@@ -1,0 +1,1426 @@
+{
+  "totalCapabilities": 7,
+  "capabilities": [
+    {
+      "capability": "jira_api",
+      "keywords": [
+        "request_json",
+        "atlassian_auth_header",
+        "atlassian_base_url"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/common.py",
+          "matches": [
+            {
+              "line": 85,
+              "text": "def atlassian_auth_header() -> str:"
+            },
+            {
+              "line": 89,
+              "text": "def atlassian_base_url() -> str:"
+            },
+            {
+              "line": 90,
+              "text": "return env(\"ATLASSIAN_BASE_URL\").rstrip(\"/\")"
+            },
+            {
+              "line": 93,
+              "text": "def request_json("
+            },
+            {
+              "line": 199,
+              "text": "data = request_json("
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/process_ai_work_items.py",
+          "matches": [
+            {
+              "line": 33,
+              "text": "data = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/search/jql\", auth, payload)"
+            },
+            {
+              "line": 38,
+              "text": "data = ac.request_json("
+            },
+            {
+              "line": 60,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 61,
+              "text": "auth = ac.atlassian_auth_header()"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/review_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 59,
+              "text": "data = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/search/jql\", auth_header, payload)"
+            },
+            {
+              "line": 64,
+              "text": "data = ac.request_json("
+            },
+            {
+              "line": 99,
+              "text": "data = ac.request_json("
+            },
+            {
+              "line": 116,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 117,
+              "text": "auth = ac.atlassian_auth_header()"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 167,
+              "text": "search = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/search/jql\", auth_header, payload)"
+            },
+            {
+              "line": 198,
+              "text": "created = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/issue\", auth_header, payload)"
+            },
+            {
+              "line": 225,
+              "text": "ac.request_json(\"PUT\", f\"{base_url}/rest/api/3/issue/{issue_key}\", auth_header, payload)"
+            },
+            {
+              "line": 234,
+              "text": "issue = ac.request_json("
+            },
+            {
+              "line": 244,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 245,
+              "text": "auth = ac.atlassian_auth_header()"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f010_stories.py",
+          "matches": [
+            {
+              "line": 96,
+              "text": "data = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/search/jql\", auth_header, payload)"
+            },
+            {
+              "line": 118,
+              "text": "ac.request_json(\"POST\", f\"{base_url}/rest/api/3/issueLink\", auth_header, payload)"
+            },
+            {
+              "line": 139,
+              "text": "ac.request_json(\"PUT\", f\"{base_url}/rest/api/3/issue/{issue_key}\", auth_header, payload)"
+            },
+            {
+              "line": 158,
+              "text": "created = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/issue\", auth_header, payload)"
+            },
+            {
+              "line": 163,
+              "text": "issue = ac.request_json("
+            },
+            {
+              "line": 173,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 174,
+              "text": "auth = ac.atlassian_auth_header()"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f011_stories.py",
+          "matches": [
+            {
+              "line": 51,
+              "text": "issue = ac.request_json("
+            },
+            {
+              "line": 103,
+              "text": "data = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/search/jql\", auth_header, payload)"
+            },
+            {
+              "line": 125,
+              "text": "ac.request_json(\"POST\", f\"{base_url}/rest/api/3/issueLink\", auth_header, payload)"
+            },
+            {
+              "line": 146,
+              "text": "ac.request_json(\"PUT\", f\"{base_url}/rest/api/3/issue/{issue_key}\", auth_header, payload)"
+            },
+            {
+              "line": 165,
+              "text": "created = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/issue\", auth_header, payload)"
+            },
+            {
+              "line": 171,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 172,
+              "text": "auth = ac.atlassian_auth_header()"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/jira_comment.py",
+          "matches": [
+            {
+              "line": 6,
+              "text": "- ATLASSIAN_BASE_URL"
+            },
+            {
+              "line": 31,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 32,
+              "text": "auth = ac.atlassian_auth_header()"
+            },
+            {
+              "line": 43,
+              "text": "result = ac.request_json(method, url, auth, payload)"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/jira_transition.py",
+          "matches": [
+            {
+              "line": 19,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 20,
+              "text": "auth = ac.atlassian_auth_header()"
+            },
+            {
+              "line": 21,
+              "text": "transitions = ac.request_json("
+            },
+            {
+              "line": 38,
+              "text": "ac.request_json("
+            },
+            {
+              "line": 44,
+              "text": "issue = ac.request_json("
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/complete_ai_work_items.py",
+          "matches": [
+            {
+              "line": 33,
+              "text": "data = ac.request_json(\"POST\", f\"{base_url}/rest/api/3/search/jql\", auth, payload)"
+            },
+            {
+              "line": 38,
+              "text": "transitions = ac.request_json("
+            },
+            {
+              "line": 56,
+              "text": "ac.request_json("
+            },
+            {
+              "line": 62,
+              "text": "issue = ac.request_json("
+            },
+            {
+              "line": 77,
+              "text": "base_url = ac.atlassian_base_url()"
+            },
+            {
+              "line": 78,
+              "text": "auth = ac.atlassian_auth_header()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "status_policy",
+      "keywords": [
+        "JIRA_STATUS",
+        "review_status",
+        "recommended_action",
+        "statusHistory"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/common.py",
+          "matches": [
+            {
+              "line": 13,
+              "text": "JIRA_STATUSES = {"
+            },
+            {
+              "line": 21,
+              "text": "REVIEW_STATUSES = {"
+            },
+            {
+              "line": 29,
+              "text": "JIRA_STATUS_TO_REVIEW_STATUS = {"
+            },
+            {
+              "line": 180,
+              "text": "def review_status_from_jira_status(jira_status: str | None) -> str:"
+            },
+            {
+              "line": 181,
+              "text": "if not jira_status:"
+            },
+            {
+              "line": 183,
+              "text": "return JIRA_STATUS_TO_REVIEW_STATUS.get(jira_status, \"AI草案\")"
+            },
+            {
+              "line": 186,
+              "text": "def recommended_action_from_jira_status(jira_status: str | None) -> str:"
+            },
+            {
+              "line": 187,
+              "text": "if jira_status == \"AI作業中\":"
+            },
+            {
+              "line": 189,
+              "text": "if jira_status == \"SM・POチェック\":"
+            },
+            {
+              "line": 191,
+              "text": "if jira_status == \"完了\":"
+            },
+            {
+              "line": 193,
+              "text": "if jira_status == \"担当検討中\":"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/process_ai_work_items.py",
+          "matches": [
+            {
+              "line": 18,
+              "text": "TARGET_JIRA_STATUS = \"AI作業中\""
+            },
+            {
+              "line": 24,
+              "text": "f'AND status = \"{TARGET_JIRA_STATUS}\" '"
+            },
+            {
+              "line": 83,
+              "text": "\"pocReviewStatus\": ac.review_status_from_jira_status("
+            },
+            {
+              "line": 86,
+              "text": "\"reviewStatus\": ac.review_status_from_jira_status("
+            },
+            {
+              "line": 89,
+              "text": "\"recommendedAction\": ac.recommended_action_from_jira_status("
+            },
+            {
+              "line": 95,
+              "text": "\"statusHistory\": ac.issue_status_history(base_url, auth, issue[\"key\"]),"
+            },
+            {
+              "line": 104,
+              "text": "\"triggerStatus\": TARGET_JIRA_STATUS,"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/structure_review_instructions.py",
+          "matches": [
+            {
+              "line": 126,
+              "text": "\"statusHistory\": item.get(\"statusHistory\", []),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/review_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 20,
+              "text": "def extract_review_status(description: dict[str, Any] | None) -> str:"
+            },
+            {
+              "line": 28,
+              "text": "return status if status in ac.REVIEW_STATUSES else status"
+            },
+            {
+              "line": 84,
+              "text": "def classify(review_status: str) -> str:"
+            },
+            {
+              "line": 85,
+              "text": "if review_status == \"AI作業中\":"
+            },
+            {
+              "line": 87,
+              "text": "if review_status == \"Backlog Ready\":"
+            },
+            {
+              "line": 89,
+              "text": "if review_status in {\"担当検討中\", \"SM・POチェック\"}:"
+            },
+            {
+              "line": 120,
+              "text": "ac.env(\"AI_DRAFT_REVIEW_RESULT_FILE\", \"tmp/jira_ai_draft_review_status.json\")"
+            },
+            {
+              "line": 137,
+              "text": "jira_status = fields.get(\"status\", {}).get(\"name\")"
+            },
+            {
+              "line": 138,
+              "text": "description_review_status = extract_review_status(description)"
+            },
+            {
+              "line": 139,
+              "text": "review_status = ac.review_status_from_jira_status(jira_status)"
+            },
+            {
+              "line": 140,
+              "text": "bucket = classify(review_status)"
+            },
+            {
+              "line": 148,
+              "text": "\"jiraStatus\": jira_status,"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 105,
+              "text": "jira_status: str | None = None,"
+            },
+            {
+              "line": 107,
+              "text": "review_status = ac.review_status_from_jira_status(jira_status)"
+            },
+            {
+              "line": 110,
+              "text": "ac.paragraph(f\"現在のJira実Status: {jira_status or '未登録'}\"),"
+            },
+            {
+              "line": 111,
+              "text": "ac.paragraph(f\"POCレビューStatus: {review_status}\"),"
+            },
+            {
+              "line": 113,
+              "text": "f\"recommendedAction: {ac.recommended_action_from_jira_status(jira_status)}\""
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f010_stories.py",
+          "matches": [
+            {
+              "line": 57,
+              "text": "jira_status: str | None = None,"
+            },
+            {
+              "line": 59,
+              "text": "review_status = ac.review_status_from_jira_status(jira_status)"
+            },
+            {
+              "line": 63,
+              "text": "ac.paragraph(f\"現在のJira実Status: {jira_status or '未登録'}\"),"
+            },
+            {
+              "line": 64,
+              "text": "ac.paragraph(f\"POCレビューStatus: {review_status}\"),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f011_stories.py",
+          "matches": [
+            {
+              "line": 62,
+              "text": "jira_status: str | None = None,"
+            },
+            {
+              "line": 67,
+              "text": "ac.paragraph(f\"現在のJira実Status: {jira_status or '未登録'}\"),"
+            },
+            {
+              "line": 68,
+              "text": "ac.paragraph(f\"POCレビューStatus: {ac.review_status_from_jira_status(jira_status)}\"),"
+            },
+            {
+              "line": 70,
+              "text": "f\"recommendedAction: {ac.recommended_action_from_jira_status(jira_status)}\""
+            }
+          ]
+        },
+        {
+          "path": "docs/3_feature_list.md",
+          "matches": [
+            {
+              "line": 267,
+              "text": "| S-010-004 | PO / SMレビュー結果とStatus履歴を一覧JSONに出力できる | AI / 連携スクリプト | Jira上のStatus更新履歴を証跡として使い、レビュー結果を後から追跡したい | `tmp/jira_ai_draft_review_status.json` にIssue Key、レビューStatus、Status履歴、コメント、判定結果を出力できる。 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "comment_ingestion",
+      "keywords": [
+        "comment",
+        "latestUserComment",
+        "bodyText",
+        "issue_comments"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/process_ai_work_items.py",
+          "matches": [
+            {
+              "line": 3,
+              "text": "Find Jira issues whose status is AI作業中 and collect their comments."
+            },
+            {
+              "line": 37,
+              "text": "def issue_comments(base_url: str, auth: str, issue_key: str) -> list[dict[str, Any]]:"
+            },
+            {
+              "line": 40,
+              "text": "f\"{base_url}/rest/api/3/issue/{issue_key}/comment?orderBy=created&maxResults=100\","
+            },
+            {
+              "line": 43,
+              "text": "comments: list[dict[str, Any]] = []"
+            },
+            {
+              "line": 44,
+              "text": "for comment in data.get(\"comments\", []):"
+            },
+            {
+              "line": 45,
+              "text": "author = comment.get(\"author\", {})"
+            },
+            {
+              "line": 46,
+              "text": "comments.append("
+            },
+            {
+              "line": 48,
+              "text": "\"id\": comment.get(\"id\"),"
+            },
+            {
+              "line": 50,
+              "text": "\"created\": comment.get(\"created\"),"
+            },
+            {
+              "line": 51,
+              "text": "\"updated\": comment.get(\"updated\"),"
+            },
+            {
+              "line": 52,
+              "text": "\"bodyText\": \"\\n\".join(ac.adf_text(comment.get(\"body\"))),"
+            },
+            {
+              "line": 55,
+              "text": "return comments"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/structure_review_instructions.py",
+          "matches": [
+            {
+              "line": 3,
+              "text": "Structure PO / SM review comments into machine-readable update instructions."
+            },
+            {
+              "line": 22,
+              "text": "def instruction_type(comment: str) -> str:"
+            },
+            {
+              "line": 23,
+              "text": "if all(word in comment for word in [\"フィーチャー\", \"ストーリー\", \"タスク\"]) and any("
+            },
+            {
+              "line": 24,
+              "text": "word in comment for word in [\"分解\", \"ルール\", \"スキル\"]"
+            },
+            {
+              "line": 27,
+              "text": "if \"テスト\" in comment and any(word in comment for word in [\"ルール\", \"必ず\", \"毎回\"]):"
+            },
+            {
+              "line": 29,
+              "text": "if \"サブタスク\" in comment and any(word in comment for word in [\"登録\", \"Jira\", \"作成\"]):"
+            },
+            {
+              "line": 31,
+              "text": "if any(word in comment for word in [\"類似\", \"再利用\", \"既存機能\", \"既存処理\"]):"
+            },
+            {
+              "line": 33,
+              "text": "if any(word in comment for word in [\"名前\", \"タイトル\", \"summary\", \"Summary\"]):"
+            },
+            {
+              "line": 34,
+              "text": "if any(word in comment for word in [\"説明\", \"内容\"]):"
+            },
+            {
+              "line": 37,
+              "text": "if any(word in comment for word in [\"説明\", \"内容\", \"わからない\", \"見直して\"]):"
+            },
+            {
+              "line": 39,
+              "text": "if any(word in comment for word in [\"受け入れ基準\", \"受入基準\", \"完了条件\"]):"
+            },
+            {
+              "line": 41,
+              "text": "if any(word in comment for word in [\"status\", \"Status\", \"ステータス\", \"完了\", \"AI作業中\"]):"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/review_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 7,
+              "text": "comments."
+            },
+            {
+              "line": 63,
+              "text": "def issue_comments(base_url: str, auth_header: str, issue_key: str) -> list[dict[str, Any]]:"
+            },
+            {
+              "line": 66,
+              "text": "f\"{base_url}/rest/api/3/issue/{issue_key}/comment?orderBy=created&maxResults=100\","
+            },
+            {
+              "line": 69,
+              "text": "comments: list[dict[str, Any]] = []"
+            },
+            {
+              "line": 70,
+              "text": "for comment in data.get(\"comments\", []):"
+            },
+            {
+              "line": 71,
+              "text": "author = comment.get(\"author\", {})"
+            },
+            {
+              "line": 72,
+              "text": "comments.append("
+            },
+            {
+              "line": 74,
+              "text": "\"id\": comment.get(\"id\"),"
+            },
+            {
+              "line": 76,
+              "text": "\"created\": comment.get(\"created\"),"
+            },
+            {
+              "line": 77,
+              "text": "\"updated\": comment.get(\"updated\"),"
+            },
+            {
+              "line": 78,
+              "text": "\"bodyText\": \"\\n\".join(ac.adf_text(comment.get(\"body\"))),"
+            },
+            {
+              "line": 81,
+              "text": "return comments"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 142,
+              "text": "\"Review on Jira comments and status.\","
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/jira_comment.py",
+          "matches": [
+            {
+              "line": 3,
+              "text": "Create or update a Jira comment from a UTF-8 text file."
+            },
+            {
+              "line": 11,
+              "text": "- python scripts/atlassian/jira_comment.py SCRUM-23 --body-file tmp/comment.txt"
+            },
+            {
+              "line": 12,
+              "text": "- python scripts/atlassian/jira_comment.py SCRUM-23 --comment-id 10001 --body-file tmp/comment.txt"
+            },
+            {
+              "line": 26,
+              "text": "parser.add_argument(\"--comment-id\")"
+            },
+            {
+              "line": 36,
+              "text": "if args.comment_id:"
+            },
+            {
+              "line": 38,
+              "text": "url = f\"{base_url}/rest/api/3/issue/{args.issue_key}/comment/{args.comment_id}\""
+            },
+            {
+              "line": 41,
+              "text": "url = f\"{base_url}/rest/api/3/issue/{args.issue_key}/comment\""
+            },
+            {
+              "line": 47,
+              "text": "\"commentId\": result.get(\"id\"),"
+            }
+          ]
+        },
+        {
+          "path": "docs/3_feature_list.md",
+          "matches": [
+            {
+              "line": 293,
+              "text": "| S-011-001 | JiraコメントをAI向け修正指示として構造化できる | AI / 連携スクリプト | PO / SMの自然文コメントを、更新案生成に使える入力データへ変換したい | AI作業中のIssueから最新のPO / SMコメントを取得できる。コメントをtarget、instructionType、instruction、sourceCommentId、recommendedUpdateHintに分解できる。対応コメ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "instruction_structuring",
+      "keywords": [
+        "instructionType",
+        "recommendedUpdateHint",
+        "structure_item"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/structure_review_instructions.py",
+          "matches": [
+            {
+              "line": 102,
+              "text": "def structure_item(item: dict[str, Any]) -> dict[str, Any] | None:"
+            },
+            {
+              "line": 123,
+              "text": "\"instructionType\": kind,"
+            },
+            {
+              "line": 125,
+              "text": "\"recommendedUpdateHint\": recommended_update_hint(kind, body),"
+            },
+            {
+              "line": 148,
+              "text": "structured = structure_item(item)"
+            }
+          ]
+        },
+        {
+          "path": "docs/3_feature_list.md",
+          "matches": [
+            {
+              "line": 293,
+              "text": "| S-011-001 | JiraコメントをAI向け修正指示として構造化できる | AI / 連携スクリプト | PO / SMの自然文コメントを、更新案生成に使える入力データへ変換したい | AI作業中のIssueから最新のPO / SMコメントを取得できる。コメントをtarget、instructionType、instruction、sourceCommentId、recommendedUpdateHintに分解できる。対応コメ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "jira_description",
+      "keywords": [
+        "adf_doc",
+        "paragraph",
+        "description",
+        "acceptance_criteria"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/common.py",
+          "matches": [
+            {
+              "line": 137,
+              "text": "def paragraph(text: str) -> dict[str, Any]:"
+            },
+            {
+              "line": 138,
+              "text": "return {\"type\": \"paragraph\", \"content\": [text_node(text)]}"
+            },
+            {
+              "line": 148,
+              "text": "\"content\": [{\"type\": \"listItem\", \"content\": [paragraph(item)]} for item in items],"
+            },
+            {
+              "line": 152,
+              "text": "def adf_doc(content: list[dict[str, Any]]) -> dict[str, Any]:"
+            },
+            {
+              "line": 156,
+              "text": "def adf_doc_from_text(text: str) -> dict[str, Any]:"
+            },
+            {
+              "line": 157,
+              "text": "paragraphs = []"
+            },
+            {
+              "line": 161,
+              "text": "paragraphs.append(paragraph(\"\\n\".join(lines)))"
+            },
+            {
+              "line": 162,
+              "text": "if not paragraphs:"
+            },
+            {
+              "line": 163,
+              "text": "paragraphs.append(paragraph(\"\"))"
+            },
+            {
+              "line": 164,
+              "text": "return adf_doc(paragraphs)"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/process_ai_work_items.py",
+          "matches": [
+            {
+              "line": 30,
+              "text": "\"fields\": [\"summary\", \"description\", \"labels\", \"status\", \"updated\", \"issuetype\"],"
+            },
+            {
+              "line": 94,
+              "text": "\"descriptionText\": \"\\n\".join(ac.adf_text(fields.get(\"description\"))),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/structure_review_instructions.py",
+          "matches": [
+            {
+              "line": 35,
+              "text": "return \"rename_and_description_update\""
+            },
+            {
+              "line": 38,
+              "text": "return \"description_update\""
+            },
+            {
+              "line": 40,
+              "text": "return \"acceptance_criteria_update\""
+            },
+            {
+              "line": 63,
+              "text": "targets.append(\"description\")"
+            },
+            {
+              "line": 70,
+              "text": "return \",\".join(dict.fromkeys(targets)) if targets else \"description\""
+            },
+            {
+              "line": 87,
+              "text": "if kind == \"rename_and_description_update\":"
+            },
+            {
+              "line": 91,
+              "text": "if kind == \"description_update\":"
+            },
+            {
+              "line": 93,
+              "text": "if kind == \"acceptance_criteria_update\":"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/review_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 5,
+              "text": "The actual Jira workflow status is the source of truth. Description text is"
+            },
+            {
+              "line": 20,
+              "text": "def extract_review_status(description: dict[str, Any] | None) -> str:"
+            },
+            {
+              "line": 21,
+              "text": "if not description:"
+            },
+            {
+              "line": 23,
+              "text": "joined = \"\\n\".join(ac.adf_text(description))"
+            },
+            {
+              "line": 31,
+              "text": "def extract_feature_id(summary: str, description: dict[str, Any] | None) -> str | None:"
+            },
+            {
+              "line": 35,
+              "text": "if description:"
+            },
+            {
+              "line": 36,
+              "text": "joined = \"\\n\".join(ac.adf_text(description))"
+            },
+            {
+              "line": 56,
+              "text": "\"fields\": [\"summary\", \"description\", \"labels\", \"status\", \"updated\"],"
+            },
+            {
+              "line": 136,
+              "text": "description = fields.get(\"description\")"
+            },
+            {
+              "line": 138,
+              "text": "description_review_status = extract_review_status(description)"
+            },
+            {
+              "line": 146,
+              "text": "\"featureId\": extract_feature_id(summary, description),"
+            },
+            {
+              "line": 152,
+              "text": "\"descriptionReviewStatus\": description_review_status,"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 63,
+              "text": "description: list[str] = []"
+            },
+            {
+              "line": 65,
+              "text": "acceptance_criteria: list[str] = []"
+            },
+            {
+              "line": 73,
+              "text": "mode = \"description\""
+            },
+            {
+              "line": 79,
+              "text": "mode = \"acceptance_criteria\""
+            },
+            {
+              "line": 81,
+              "text": "if mode == \"description\":"
+            },
+            {
+              "line": 82,
+              "text": "description.append(stripped)"
+            },
+            {
+              "line": 85,
+              "text": "elif mode == \"acceptance_criteria\" and stripped.startswith(\"- \"):"
+            },
+            {
+              "line": 86,
+              "text": "acceptance_criteria.append(stripped[2:].strip())"
+            },
+            {
+              "line": 88,
+              "text": "feature[\"description\"] = \"\\n\".join(description)"
+            },
+            {
+              "line": 90,
+              "text": "feature[\"acceptance_criteria\"] = acceptance_criteria"
+            },
+            {
+              "line": 102,
+              "text": "def jira_description("
+            },
+            {
+              "line": 109,
+              "text": "ac.paragraph(\"JiraレビューStatus: Jira実Statusを正として判定\"),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f010_stories.py",
+          "matches": [
+            {
+              "line": 46,
+              "text": "\"acceptance_criteria\": cells[4],"
+            },
+            {
+              "line": 54,
+              "text": "def jira_description("
+            },
+            {
+              "line": 60,
+              "text": "return ac.adf_doc("
+            },
+            {
+              "line": 62,
+              "text": "ac.paragraph(\"JiraレビューStatus: Jira実Statusを正として判定\"),"
+            },
+            {
+              "line": 63,
+              "text": "ac.paragraph(f\"現在のJira実Status: {jira_status or '未登録'}\"),"
+            },
+            {
+              "line": 64,
+              "text": "ac.paragraph(f\"POCレビューStatus: {review_status}\"),"
+            },
+            {
+              "line": 65,
+              "text": "ac.paragraph(f\"Story ID: {story['story_id']}\"),"
+            },
+            {
+              "line": 66,
+              "text": "ac.paragraph(f\"Related Feature: {FEATURE_KEY} / {FEATURE_TITLE}\"),"
+            },
+            {
+              "line": 67,
+              "text": "ac.paragraph(f\"Role: {story['role']}\"),"
+            },
+            {
+              "line": 68,
+              "text": "ac.paragraph(f\"目的: {story['purpose']}\"),"
+            },
+            {
+              "line": 70,
+              "text": "ac.paragraph(story[\"summary\"]),"
+            },
+            {
+              "line": 72,
+              "text": "ac.bullet_list([story[\"acceptance_criteria\"]]),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f011_stories.py",
+          "matches": [
+            {
+              "line": 42,
+              "text": "\"acceptance_criteria\": cells[4],"
+            },
+            {
+              "line": 59,
+              "text": "def jira_description("
+            },
+            {
+              "line": 64,
+              "text": "return ac.adf_doc("
+            },
+            {
+              "line": 66,
+              "text": "ac.paragraph(\"JiraレビューStatus: Jira実Statusを正として判定\"),"
+            },
+            {
+              "line": 67,
+              "text": "ac.paragraph(f\"現在のJira実Status: {jira_status or '未登録'}\"),"
+            },
+            {
+              "line": 68,
+              "text": "ac.paragraph(f\"POCレビューStatus: {ac.review_status_from_jira_status(jira_status)}\"),"
+            },
+            {
+              "line": 69,
+              "text": "ac.paragraph("
+            },
+            {
+              "line": 72,
+              "text": "ac.paragraph(f\"Story ID: {story['story_id']}\"),"
+            },
+            {
+              "line": 73,
+              "text": "ac.paragraph(f\"Related Feature: {FEATURE_KEY} / {FEATURE_TITLE}\"),"
+            },
+            {
+              "line": 74,
+              "text": "ac.paragraph(f\"Role: {story['role']}\"),"
+            },
+            {
+              "line": 75,
+              "text": "ac.paragraph(f\"目的: {story['purpose']}\"),"
+            },
+            {
+              "line": 77,
+              "text": "ac.paragraph(story[\"summary\"]),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/jira_comment.py",
+          "matches": [
+            {
+              "line": 34,
+              "text": "payload = {\"body\": ac.adf_doc_from_text(body_text)}"
+            }
+          ]
+        },
+        {
+          "path": "docs/3_feature_list.md",
+          "matches": [
+            {
+              "line": 237,
+              "text": "- Descriptionにベネフィット仮説、受け入れ基準、影響調査観点、仕様観点、実装観点、テスト観点が含まれている。"
+            },
+            {
+              "line": 265,
+              "text": "| S-010-002 | AI草案FeatureのレビューStatusを読み取れる | PO / SM | Jira実Statusをもとにレビュー状態と次アクションを把握したい | Jiraで利用可能な実Statusを取得できる。実StatusをPOC用レビューStatusへマッピングできる。recommendedActionを出力できる。Description上のStatusは参考情報として保持できる。 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "jira_update",
+      "keywords": [
+        "PUT",
+        "transition",
+        "jira_comment",
+        "update_story",
+        "update_feature"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/common.py",
+          "matches": [
+            {
+              "line": 124,
+              "text": "output = Path(path)"
+            },
+            {
+              "line": 125,
+              "text": "output.parent.mkdir(parents=True, exist_ok=True)"
+            },
+            {
+              "line": 126,
+              "text": "output.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding=\"utf-8\")"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/structure_review_instructions.py",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Input:"
+            },
+            {
+              "line": 8,
+              "text": "Output:"
+            },
+            {
+              "line": 133,
+              "text": "input_file = Path(ac.env(\"AI_WORK_ITEMS_RESULT_FILE\", \"tmp/jira_ai_work_items.json\"))"
+            },
+            {
+              "line": 134,
+              "text": "output_file = Path("
+            },
+            {
+              "line": 139,
+              "text": "if input_file.exists():"
+            },
+            {
+              "line": 142,
+              "text": "data = json.loads(ac.read_utf8(input_file))"
+            },
+            {
+              "line": 153,
+              "text": "\"sourceFile\": input_file.as_posix(),"
+            },
+            {
+              "line": 157,
+              "text": "ac.write_json(output_file, result)"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/review_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 94,
+              "text": "def available_transitions("
+            },
+            {
+              "line": 101,
+              "text": "f\"{base_url}/rest/api/3/issue/{issue_key}/transitions\","
+            },
+            {
+              "line": 106,
+              "text": "\"id\": transition.get(\"id\"),"
+            },
+            {
+              "line": 107,
+              "text": "\"name\": transition.get(\"name\"),"
+            },
+            {
+              "line": 108,
+              "text": "\"to\": transition.get(\"to\", {}).get(\"name\"),"
+            },
+            {
+              "line": 110,
+              "text": "for transition in data.get(\"transitions\", [])"
+            },
+            {
+              "line": 156,
+              "text": "\"availableTransitions\": available_transitions(base_url, auth, issue[\"key\"]),"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_ai_draft_backlog.py",
+          "matches": [
+            {
+              "line": 206,
+              "text": "def update_feature_issue("
+            },
+            {
+              "line": 225,
+              "text": "ac.request_json(\"PUT\", f\"{base_url}/rest/api/3/issue/{issue_key}\", auth_header, payload)"
+            },
+            {
+              "line": 282,
+              "text": "updated = update_feature_issue("
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f010_stories.py",
+          "matches": [
+            {
+              "line": 121,
+              "text": "def update_story("
+            },
+            {
+              "line": 139,
+              "text": "ac.request_json(\"PUT\", f\"{base_url}/rest/api/3/issue/{issue_key}\", auth_header, payload)"
+            },
+            {
+              "line": 190,
+              "text": "update_story(base_url, auth, issue_key, story, source_file)"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f011_stories.py",
+          "matches": [
+            {
+              "line": 128,
+              "text": "def update_story("
+            },
+            {
+              "line": 146,
+              "text": "ac.request_json(\"PUT\", f\"{base_url}/rest/api/3/issue/{issue_key}\", auth_header, payload)"
+            },
+            {
+              "line": 188,
+              "text": "update_story(base_url, auth, issue_key, story, source_file)"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/jira_comment.py",
+          "matches": [
+            {
+              "line": 11,
+              "text": "- python scripts/atlassian/jira_comment.py SCRUM-23 --body-file tmp/comment.txt"
+            },
+            {
+              "line": 12,
+              "text": "- python scripts/atlassian/jira_comment.py SCRUM-23 --comment-id 10001 --body-file tmp/comment.txt"
+            },
+            {
+              "line": 37,
+              "text": "method = \"PUT\""
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/jira_transition.py",
+          "matches": [
+            {
+              "line": 2,
+              "text": "\"\"\"Transition a Jira issue by target status name.\"\"\""
+            },
+            {
+              "line": 21,
+              "text": "transitions = ac.request_json("
+            },
+            {
+              "line": 23,
+              "text": "f\"{base_url}/rest/api/3/issue/{args.issue_key}/transitions\","
+            },
+            {
+              "line": 25,
+              "text": ").get(\"transitions\", [])"
+            },
+            {
+              "line": 26,
+              "text": "transition = next("
+            },
+            {
+              "line": 29,
+              "text": "for item in transitions"
+            },
+            {
+              "line": 34,
+              "text": "if not transition:"
+            },
+            {
+              "line": 35,
+              "text": "available = [item.get(\"to\", {}).get(\"name\") for item in transitions]"
+            },
+            {
+              "line": 36,
+              "text": "raise RuntimeError(f\"Transition to {args.to} is unavailable. Available: {available}\")"
+            },
+            {
+              "line": 40,
+              "text": "f\"{base_url}/rest/api/3/issue/{args.issue_key}/transitions\","
+            },
+            {
+              "line": 42,
+              "text": "{\"transition\": {\"id\": transition[\"id\"]}},"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/complete_ai_work_items.py",
+          "matches": [
+            {
+              "line": 3,
+              "text": "Transition all AI work items to the review status after work is done."
+            },
+            {
+              "line": 37,
+              "text": "def transition_issue(base_url: str, auth: str, issue_key: str, target_status: str) -> str:"
+            },
+            {
+              "line": 38,
+              "text": "transitions = ac.request_json("
+            },
+            {
+              "line": 40,
+              "text": "f\"{base_url}/rest/api/3/issue/{issue_key}/transitions\","
+            },
+            {
+              "line": 42,
+              "text": ").get(\"transitions\", [])"
+            },
+            {
+              "line": 43,
+              "text": "transition = next("
+            },
+            {
+              "line": 46,
+              "text": "for item in transitions"
+            },
+            {
+              "line": 51,
+              "text": "if not transition:"
+            },
+            {
+              "line": 52,
+              "text": "available = [item.get(\"to\", {}).get(\"name\") for item in transitions]"
+            },
+            {
+              "line": 54,
+              "text": "f\"Transition to {target_status} is unavailable for {issue_key}. Available: {available}\""
+            },
+            {
+              "line": 58,
+              "text": "f\"{base_url}/rest/api/3/issue/{issue_key}/transitions\","
+            },
+            {
+              "line": 60,
+              "text": "{\"transition\": {\"id\": transition[\"id\"]}},"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "story_registration",
+      "keywords": [
+        "register_f010",
+        "register_f011",
+        "Story ID",
+        "Relates"
+      ],
+      "reusable": true,
+      "files": [
+        {
+          "path": "scripts/atlassian/register_f010_stories.py",
+          "matches": [
+            {
+              "line": 65,
+              "text": "ac.paragraph(f\"Story ID: {story['story_id']}\"),"
+            },
+            {
+              "line": 78,
+              "text": "f\"Linked to {FEATURE_KEY} by Relates issue link.\","
+            },
+            {
+              "line": 114,
+              "text": "\"type\": {\"name\": \"Relates\"},"
+            }
+          ]
+        },
+        {
+          "path": "scripts/atlassian/register_f011_stories.py",
+          "matches": [
+            {
+              "line": 72,
+              "text": "ac.paragraph(f\"Story ID: {story['story_id']}\"),"
+            },
+            {
+              "line": 85,
+              "text": "f\"Linked to {FEATURE_KEY} by Relates issue link.\","
+            },
+            {
+              "line": 121,
+              "text": "\"type\": {\"name\": \"Relates\"},"
+            }
+          ]
+        },
+        {
+          "path": "docs/3_feature_list.md",
+          "matches": [
+            {
+              "line": 262,
+              "text": "| Story ID | Story | Role | 目的 | 受け入れ基準 |"
+            },
+            {
+              "line": 291,
+              "text": "| Story ID | Story | Role | 目的 | 受け入れ基準 |"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

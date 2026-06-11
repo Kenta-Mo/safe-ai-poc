@@ -1,0 +1,23 @@
+対応しました。
+
+題材:
+- SCRUM-29 自身を親Issueにしました。
+- 理由は、サブタスク分解処理を検証する対象として一番直接的で、作成したSubtaskの意味が追いやすいためです。
+
+実装内容:
+- scripts/atlassian/register_proposed_subtasks.py を追加しました。
+- tmp/jira_update_proposals.json の proposedSubtasks をJira Subtaskとして登録できるようにしました。
+- 親Issueの既存Subtask Summaryを確認し、同じSummaryは重複登録しないようにしました。
+
+登録結果:
+- SCRUM-32 サブタスク候補からJira登録Payloadを作成する
+- SCRUM-33 既存Subtaskとの重複を確認する
+- SCRUM-34 登録結果をJSONとJiraコメントに残す
+
+確認結果:
+- 1回目の実行で3件作成しました。
+- 2回目の実行では createdCount=0、skippedCount=3 となり、重複登録されないことを確認しました。
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 7 tests OK
+
+この対応後、SCRUM-29をSM・POチェックへ更新します。

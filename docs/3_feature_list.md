@@ -290,8 +290,8 @@ JiraコメントやStatusをもとに、AIが修正指摘を取り込み、Featu
 
 | Story ID | Story | Role | 目的 | 受け入れ基準 |
 |---|---|---|---|---|
-| S-011-001 | Jiraコメントから修正指示を構造化できる | AI / 連携スクリプト | PO / SMの自然文コメントをAIが処理できる形式にしたい | AI作業中のIssueから最新コメントを取得できる。コメントをtarget、instructionType、instruction、sourceCommentIdに分解できる。構造化結果をJSONに出力できる。 |
-| S-011-002 | 修正指示から更新案を生成できる | AI | PO / SMの指摘を反映したFeature / Story説明の更新案を作りたい | 構造化された修正指示をもとにSummary、説明、受け入れ基準の更新案を生成できる。元のJira本文は直接変更せず、更新案としてJSONに保持できる。 |
+| S-011-001 | JiraコメントをAI向け修正指示として構造化できる | AI / 連携スクリプト | PO / SMの自然文コメントを、更新案生成に使える入力データへ変換したい | AI作業中のIssueから最新のPO / SMコメントを取得できる。コメントをtarget、instructionType、instruction、sourceCommentId、recommendedUpdateHintに分解できる。対応コメントだけで作業指示がないIssueは構造化対象外にできる。構造化結果をJSONに出力できる。 |
+| S-011-002 | 修正指示からFeature / Story / Taskの更新案を生成できる | AI | PO / SMの指摘を反映した改善案を、Jira反映前に確認できる形で作りたい | 実装前に既存スクリプトや共通処理の類似機能を確認できる。構造化された修正指示をもとにFeature、Story、Task候補、受け入れ基準の更新案を生成できる。元のJira本文は直接変更せず、approved=falseの更新案JSONとして保持できる。 |
 | S-011-003 | 更新前後の差分を確認できる | PO / SM | AIがどこを直そうとしているか判断したい | 現在のJira本文と更新案の差分を出力できる。変更対象、変更理由、参照コメントを確認できる。 |
 | S-011-004 | 承認された更新案をJiraへ反映できる | AI / 連携スクリプト | PO / SMが確認した更新案だけをJiraへ反映したい | approved=trueの更新案だけをJiraへ反映できる。反映後に対応コメントを投稿できる。対象IssueをSM・POチェックへ更新できる。 |
 

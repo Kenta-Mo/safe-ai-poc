@@ -1,5 +1,66 @@
 {
   "sourceFile": "tmp/jira_ai_work_items.json",
-  "total": 0,
-  "instructions": []
+  "total": 1,
+  "instructions": [
+    {
+      "issueKey": "SCRUM-29",
+      "issueSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
+      "issueType": "ストーリー",
+      "jiraStatus": "AI作業中",
+      "reviewStatus": "AI作業中",
+      "recommendedAction": "workRequired",
+      "sourceCommentId": "10082",
+      "sourceCommentCreated": "2026-06-12T00:22:53.653+0900",
+      "sourceCommentAuthor": "望月賢太",
+      "target": "decompositionWorkflow,implementation",
+      "instructionType": "decomposition_workflow_rule",
+      "instruction": "フィーチャー、ストーリー、タスク と分解してから実装するようにルールを追加して。 分解のステップで進捗を示し、適宜、人に確認するステップができるようにルールかスキルを構築して",
+      "recommendedUpdateHint": "実装前にFeature、Story、Taskへ分解し、分解結果と進捗を提示して必要な確認ポイントで人にレビューを依頼する。",
+      "statusHistory": [
+        {
+          "created": "2026-06-11T22:50:33.431+0900",
+          "author": "望月賢太",
+          "from": "To Do",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T22:55:59.170+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T23:29:38.101+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T23:38:19.089+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-11T23:51:23.584+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        },
+        {
+          "created": "2026-06-11T23:55:54.888+0900",
+          "author": "望月賢太",
+          "from": "AI作業中",
+          "to": "SM・POチェック"
+        },
+        {
+          "created": "2026-06-12T00:21:31.342+0900",
+          "author": "望月賢太",
+          "from": "SM・POチェック",
+          "to": "AI作業中"
+        }
+      ],
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-29"
+    }
+  ]
 }

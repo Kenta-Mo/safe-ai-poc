@@ -1,0 +1,13 @@
+対応しました。
+
+実装内容:
+- scripts/atlassian/apply_approved_update_proposals.py を追加しました。
+- tmp/jira_update_proposals.json のうち approved=true の更新案だけをJiraへ反映します。
+- approved=false の更新案はスキップします。
+
+確認結果:
+- 現在の更新案は2件とも approved=false でした。
+- そのためJira本文への反映は0件、スキップ2件でした。
+- PO / SM確認前にJira本文を直接更新しない動きになっています。
+
+この対応後、SCRUM-31をSM・POチェックへ更新します。

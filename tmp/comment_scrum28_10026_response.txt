@@ -1,0 +1,15 @@
+対応しました。
+
+見直し内容:
+- Story名を「JiraコメントをAI向け修正指示として構造化できる」に変更しました。
+- 目的を「PO / SMの自然文コメントを、更新案生成に使える入力データへ変換する」こととして明確にしました。
+- 受け入れ基準に以下を追記しました。
+  - target、instructionType、instruction、sourceCommentId、recommendedUpdateHintに分解できる
+  - 対応コメントだけで作業指示がないIssueは構造化対象外にできる
+  - 構造化結果をJSONに出力できる
+
+実装側の補強:
+- structure_review_instructions.py で「対応しました」「対応済み」から始まるコメントは構造化対象外にしました。
+- AIの対応コメントを再度作業指示として拾うループを避けるためです。
+
+この対応後、SCRUM-28をSM・POチェックへ更新します。

@@ -1,0 +1,36 @@
+対応しました。
+
+どこで確認するか:
+- tmp/jira_update_diffs.json で確認します。
+
+何の差分を確認するか:
+- issueKey: 差分対象のJira Issue
+- sourceCommentId: 差分の元になったレビューコメント
+- proposalType: 更新案の種類
+- changes[].field: 変更対象の項目
+- changes[].before: 現在のJira内容
+- changes[].after: AIが提案する変更後内容
+- changeReason: 変更理由
+- currentJiraStatus: 差分生成時点のJira Status
+- subtaskCandidates: Jira登録前のSubtask候補
+
+いつ使うか:
+- AIが更新案を作った後、Jiraへ反映する前に使います。
+
+誰が使うか:
+- PO / SM / 業務担当者 / エンジニアが確認します。
+
+何のために使うか:
+- AIがJiraの何をどう変更しようとしているかを、人が判断するためです。
+
+実装反映:
+- generate_update_diffs.py の出力に reviewGuide を追加しました。
+- reviewGuide に where / who / when / purpose / checkFields を出力するようにしました。
+
+確認結果:
+- tmp/jira_update_diffs.json を再生成しました。
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 12 tests OK
+- py_compile OK
+
+この対応後、SCRUM-30をSM・POチェックへ更新します。

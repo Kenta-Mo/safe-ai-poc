@@ -1,0 +1,32 @@
+F-011の実装をレビュー待ちにします。
+
+対応済みStory:
+- SCRUM-28 / S-011-001: JiraコメントをAI向け修正指示として構造化できる
+- SCRUM-29 / S-011-002: 修正指示からFeature / Story / Taskの更新案を生成できる
+- SCRUM-30 / S-011-003: 更新前後の差分を確認できる
+- SCRUM-31 / S-011-004: 承認された更新案をJiraへ反映できる
+
+主な追加・拡張:
+- structure_review_instructions.py
+  - Jiraコメントをtarget、instructionType、instruction、sourceCommentId、recommendedUpdateHintへ構造化
+- inspect_similar_capabilities.py
+  - 実装前に既存スクリプトや共通処理の類似機能を棚卸し
+- generate_update_proposals.py
+  - 構造化指示からapproved=falseの更新案JSONを生成
+- generate_update_diffs.py
+  - 更新案の差分確認JSONを生成
+- apply_approved_update_proposals.py
+  - approved=trueの更新案だけJiraへ反映
+
+出力ファイル:
+- tmp/jira_structured_review_instructions.json
+- tmp/similar_capabilities.json
+- tmp/jira_update_proposals.json
+- tmp/jira_update_diffs.json
+- tmp/jira_applied_update_proposals.json
+
+補足:
+- Jira本文はPO / SM承認前には直接更新しません。
+- approved=falseの更新案は反映せず、レビュー対象として保持します。
+
+この対応後、SCRUM-18をSM・POチェックへ更新します。

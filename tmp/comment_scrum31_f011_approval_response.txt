@@ -1,0 +1,18 @@
+対応しました。
+
+approved=true の仕様想定:
+- AIはまず approved=false の更新案を作成します。
+- PO / SMが差分を確認し、承認したものだけ approved=true に変更します。
+- さらに approvedBy または approvalCommentId のどちらかを必須にしました。
+- approved=true だけを誤って立てても、承認者または承認コメントの証跡がない場合はJiraへ反映しません。
+
+反映条件:
+- approved = true
+- approvedBy または approvalCommentId が存在する
+- 反映対象Issueが特定できる
+
+確認結果:
+- 現在の更新案4件は approved=false のため、Jira本文への反映は0件でした。
+- apply_approved_update_proposals.py の出力に approvalPolicy と skipped reason を追加しました。
+
+この対応後、SCRUM-31をSM・POチェックへ更新します。

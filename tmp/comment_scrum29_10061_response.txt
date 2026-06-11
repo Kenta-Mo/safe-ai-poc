@@ -1,0 +1,17 @@
+対応しました。
+
+対応内容:
+- 実装前に既存機能・類似処理をチェックする scripts/atlassian/inspect_similar_capabilities.py を追加しました。
+- 構造化された修正指示から更新案JSONを生成する scripts/atlassian/generate_update_proposals.py を追加しました。
+- S-011-002のStory名と受け入れ基準も、Feature / Story / Task候補の更新案と再利用性チェックを含む内容に見直しました。
+
+生成物:
+- tmp/similar_capabilities.json
+- tmp/jira_update_proposals.json
+
+確認結果:
+- SCRUM-29のコメント10061を reuse_check_and_implementation として構造化できました。
+- 既存処理として common.py、process_ai_work_items.py、structure_review_instructions.py などを再利用候補として抽出できました。
+- Jira本文は直接更新せず、approved=falseの更新案JSONとして保持できました。
+
+この対応後、SCRUM-29をSM・POチェックへ更新します。
