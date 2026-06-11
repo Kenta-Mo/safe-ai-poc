@@ -20,6 +20,10 @@ import common as ac
 
 
 def instruction_type(comment: str) -> str:
+    if all(word in comment for word in ["フィーチャー", "ストーリー", "タスク"]) and any(
+        word in comment for word in ["分解", "ルール", "スキル"]
+    ):
+        return "decomposition_workflow_rule"
     if "テスト" in comment and any(word in comment for word in ["ルール", "必ず", "毎回"]):
         return "quality_rule_update"
     if "サブタスク" in comment and any(word in comment for word in ["登録", "Jira", "作成"]):
@@ -43,6 +47,10 @@ def instruction_type(comment: str) -> str:
 
 def target_field(comment: str) -> str:
     targets: list[str] = []
+    if all(word in comment for word in ["フィーチャー", "ストーリー", "タスク"]) and any(
+        word in comment for word in ["分解", "ルール", "スキル"]
+    ):
+        targets.append("decompositionWorkflow")
     if "テスト" in comment and any(word in comment for word in ["ルール", "必ず", "毎回"]):
         targets.append("qualityRule")
     if "サブタスク" in comment and any(word in comment for word in ["登録", "Jira", "作成"]):
@@ -68,6 +76,8 @@ def normalize_instruction(comment: str) -> str:
 
 
 def recommended_update_hint(kind: str, comment: str) -> str:
+    if kind == "decomposition_workflow_rule":
+        return "実装前にFeature、Story、Taskへ分解し、分解結果と進捗を提示して必要な確認ポイントで人にレビューを依頼する。"
     if kind == "quality_rule_update":
         return "コード変更時はテストコード追加/更新とテスト実行を必須にし、結果をJiraコメントへ残す。"
     if kind == "subtask_registration":

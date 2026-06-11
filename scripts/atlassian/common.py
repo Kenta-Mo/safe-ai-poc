@@ -40,6 +40,52 @@ QUALITY_RULES = [
     "テストできない外部依存部分は、純粋ロジックを切り出してテストし、疎通確認結果をコメントに残す。",
 ]
 
+DECOMPOSITION_RULES = [
+    "実装前にFeature、Story、Taskの順で対象を分解する。",
+    "Featureでは提供価値、対象工程、完了条件、影響範囲を明確にする。",
+    "StoryではRole、求めるもの、理由、受け入れ基準を明確にする。",
+    "Taskでは調査、設計、実装、テスト、Jira/Confluence反映、レビュー依頼に分ける。",
+    "分解結果を提示してから、必要に応じてPO/SM/業務担当者へ確認を依頼する。",
+    "確認待ちが必要な場合は、JiraをSM・POチェックまたは担当検討中へ戻す。",
+    "実装中はTask単位で進捗を示し、完了時にテスト結果と残課題をJiraコメントへ残す。",
+]
+
+DIFF_REVIEW_GUIDE = {
+    "where": "tmp/jira_update_diffs.json",
+    "who": "PO / SM / 業務担当者 / エンジニア",
+    "when": "AIが更新案を作った後、Jiraへ反映する前",
+    "purpose": "AIがJiraの何をどう変更しようとしているかを人が判断するため",
+    "checkFields": [
+        "issueKey: 差分対象のJira Issue",
+        "sourceCommentId: 差分の元になったレビューコメント",
+        "proposalType: 更新案の種類",
+        "changes[].field: 変更対象の項目",
+        "changes[].before: 現在のJira内容",
+        "changes[].after: AIが提案する変更後内容",
+        "changeReason: 変更理由",
+        "currentJiraStatus: 差分生成時点のJira Status",
+        "subtaskCandidates: Jira登録前のSubtask候補",
+    ],
+}
+
+APPROVAL_WORKFLOW_SPEC = {
+    "feature": "承認されたAI更新案だけをJiraへ反映する",
+    "whoApproves": "PO / SM",
+    "whoRuns": "AI / 連携スクリプト",
+    "when": "PO / SMが tmp/jira_update_diffs.json の差分を確認し、反映してよいと判断した後",
+    "purpose": "AI草案を人の確認なしにJiraへ直接反映しないため",
+    "approvalRequired": [
+        "approved = true",
+        "approvedBy または approvalCommentId が存在する",
+        "issueKey が存在する",
+    ],
+    "notAppliedWhen": [
+        "approved が true ではない",
+        "承認者または承認コメントの証跡がない",
+        "反映対象Issueが特定できない",
+    ],
+}
+
 
 def configure_stdio() -> None:
     if hasattr(sys.stdout, "reconfigure"):
