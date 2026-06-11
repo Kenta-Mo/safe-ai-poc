@@ -14,23 +14,23 @@
           "path": "scripts/atlassian/common.py",
           "matches": [
             {
-              "line": 75,
+              "line": 85,
               "text": "def atlassian_auth_header() -> str:"
             },
             {
-              "line": 79,
+              "line": 89,
               "text": "def atlassian_base_url() -> str:"
             },
             {
-              "line": 80,
+              "line": 90,
               "text": "return env(\"ATLASSIAN_BASE_URL\").rstrip(\"/\")"
             },
             {
-              "line": 83,
+              "line": 93,
               "text": "def request_json("
             },
             {
-              "line": 189,
+              "line": 199,
               "text": "data = request_json("
             }
           ]
@@ -279,35 +279,35 @@
               "text": "JIRA_STATUS_TO_REVIEW_STATUS = {"
             },
             {
-              "line": 170,
+              "line": 180,
               "text": "def review_status_from_jira_status(jira_status: str | None) -> str:"
             },
             {
-              "line": 171,
+              "line": 181,
               "text": "if not jira_status:"
             },
             {
-              "line": 173,
+              "line": 183,
               "text": "return JIRA_STATUS_TO_REVIEW_STATUS.get(jira_status, \"AI草案\")"
             },
             {
-              "line": 176,
+              "line": 186,
               "text": "def recommended_action_from_jira_status(jira_status: str | None) -> str:"
             },
             {
-              "line": 177,
+              "line": 187,
               "text": "if jira_status == \"AI作業中\":"
             },
             {
-              "line": 179,
+              "line": 189,
               "text": "if jira_status == \"SM・POチェック\":"
             },
             {
-              "line": 181,
+              "line": 191,
               "text": "if jira_status == \"完了\":"
             },
             {
-              "line": 183,
+              "line": 193,
               "text": "if jira_status == \"担当検討中\":"
             }
           ]
@@ -349,7 +349,7 @@
           "path": "scripts/atlassian/structure_review_instructions.py",
           "matches": [
             {
-              "line": 116,
+              "line": 126,
               "text": "\"statusHistory\": item.get(\"statusHistory\", []),"
             }
           ]
@@ -561,43 +561,43 @@
             },
             {
               "line": 23,
-              "text": "if \"テスト\" in comment and any(word in comment for word in [\"ルール\", \"必ず\", \"毎回\"]):"
+              "text": "if all(word in comment for word in [\"フィーチャー\", \"ストーリー\", \"タスク\"]) and any("
             },
             {
-              "line": 25,
-              "text": "if \"サブタスク\" in comment and any(word in comment for word in [\"登録\", \"Jira\", \"作成\"]):"
+              "line": 24,
+              "text": "word in comment for word in [\"分解\", \"ルール\", \"スキル\"]"
             },
             {
               "line": 27,
-              "text": "if any(word in comment for word in [\"類似\", \"再利用\", \"既存機能\", \"既存処理\"]):"
+              "text": "if \"テスト\" in comment and any(word in comment for word in [\"ルール\", \"必ず\", \"毎回\"]):"
             },
             {
               "line": 29,
-              "text": "if any(word in comment for word in [\"名前\", \"タイトル\", \"summary\", \"Summary\"]):"
+              "text": "if \"サブタスク\" in comment and any(word in comment for word in [\"登録\", \"Jira\", \"作成\"]):"
             },
             {
-              "line": 30,
-              "text": "if any(word in comment for word in [\"説明\", \"内容\"]):"
+              "line": 31,
+              "text": "if any(word in comment for word in [\"類似\", \"再利用\", \"既存機能\", \"既存処理\"]):"
             },
             {
               "line": 33,
-              "text": "if any(word in comment for word in [\"説明\", \"内容\", \"わからない\", \"見直して\"]):"
+              "text": "if any(word in comment for word in [\"名前\", \"タイトル\", \"summary\", \"Summary\"]):"
             },
             {
-              "line": 35,
-              "text": "if any(word in comment for word in [\"受け入れ基準\", \"受入基準\", \"完了条件\"]):"
+              "line": 34,
+              "text": "if any(word in comment for word in [\"説明\", \"内容\"]):"
             },
             {
               "line": 37,
-              "text": "if any(word in comment for word in [\"status\", \"Status\", \"ステータス\", \"完了\", \"AI作業中\"]):"
+              "text": "if any(word in comment for word in [\"説明\", \"内容\", \"わからない\", \"見直して\"]):"
             },
             {
               "line": 39,
-              "text": "if any(word in comment for word in [\"処理\", \"実装\", \"構築\"]):"
+              "text": "if any(word in comment for word in [\"受け入れ基準\", \"受入基準\", \"完了条件\"]):"
             },
             {
-              "line": 44,
-              "text": "def target_field(comment: str) -> str:"
+              "line": 41,
+              "text": "if any(word in comment for word in [\"status\", \"Status\", \"ステータス\", \"完了\", \"AI作業中\"]):"
             }
           ]
         },
@@ -724,19 +724,19 @@
           "path": "scripts/atlassian/structure_review_instructions.py",
           "matches": [
             {
-              "line": 92,
+              "line": 102,
               "text": "def structure_item(item: dict[str, Any]) -> dict[str, Any] | None:"
             },
             {
-              "line": 113,
+              "line": 123,
               "text": "\"instructionType\": kind,"
             },
             {
-              "line": 115,
+              "line": 125,
               "text": "\"recommendedUpdateHint\": recommended_update_hint(kind, body),"
             },
             {
-              "line": 138,
+              "line": 148,
               "text": "structured = structure_item(item)"
             }
           ]
@@ -766,43 +766,43 @@
           "path": "scripts/atlassian/common.py",
           "matches": [
             {
-              "line": 127,
+              "line": 137,
               "text": "def paragraph(text: str) -> dict[str, Any]:"
             },
             {
-              "line": 128,
+              "line": 138,
               "text": "return {\"type\": \"paragraph\", \"content\": [text_node(text)]}"
             },
             {
-              "line": 138,
+              "line": 148,
               "text": "\"content\": [{\"type\": \"listItem\", \"content\": [paragraph(item)]} for item in items],"
             },
             {
-              "line": 142,
+              "line": 152,
               "text": "def adf_doc(content: list[dict[str, Any]]) -> dict[str, Any]:"
             },
             {
-              "line": 146,
+              "line": 156,
               "text": "def adf_doc_from_text(text: str) -> dict[str, Any]:"
             },
             {
-              "line": 147,
+              "line": 157,
               "text": "paragraphs = []"
             },
             {
-              "line": 151,
+              "line": 161,
               "text": "paragraphs.append(paragraph(\"\\n\".join(lines)))"
             },
             {
-              "line": 152,
+              "line": 162,
               "text": "if not paragraphs:"
             },
             {
-              "line": 153,
+              "line": 163,
               "text": "paragraphs.append(paragraph(\"\"))"
             },
             {
-              "line": 154,
+              "line": 164,
               "text": "return adf_doc(paragraphs)"
             }
           ]
@@ -824,35 +824,35 @@
           "path": "scripts/atlassian/structure_review_instructions.py",
           "matches": [
             {
-              "line": 31,
+              "line": 35,
               "text": "return \"rename_and_description_update\""
             },
             {
-              "line": 34,
+              "line": 38,
               "text": "return \"description_update\""
             },
             {
-              "line": 36,
+              "line": 40,
               "text": "return \"acceptance_criteria_update\""
             },
             {
-              "line": 55,
+              "line": 63,
               "text": "targets.append(\"description\")"
             },
             {
-              "line": 62,
+              "line": 70,
               "text": "return \",\".join(dict.fromkeys(targets)) if targets else \"description\""
             },
             {
-              "line": 77,
+              "line": 87,
               "text": "if kind == \"rename_and_description_update\":"
             },
             {
-              "line": 81,
+              "line": 91,
               "text": "if kind == \"description_update\":"
             },
             {
-              "line": 83,
+              "line": 93,
               "text": "if kind == \"acceptance_criteria_update\":"
             }
           ]
@@ -1108,15 +1108,15 @@
           "path": "scripts/atlassian/common.py",
           "matches": [
             {
-              "line": 114,
+              "line": 124,
               "text": "output = Path(path)"
             },
             {
-              "line": 115,
+              "line": 125,
               "text": "output.parent.mkdir(parents=True, exist_ok=True)"
             },
             {
-              "line": 116,
+              "line": 126,
               "text": "output.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding=\"utf-8\")"
             }
           ]
@@ -1133,27 +1133,27 @@
               "text": "Output:"
             },
             {
-              "line": 123,
+              "line": 133,
               "text": "input_file = Path(ac.env(\"AI_WORK_ITEMS_RESULT_FILE\", \"tmp/jira_ai_work_items.json\"))"
             },
             {
-              "line": 124,
+              "line": 134,
               "text": "output_file = Path("
             },
             {
-              "line": 129,
+              "line": 139,
               "text": "if input_file.exists():"
             },
             {
-              "line": 132,
+              "line": 142,
               "text": "data = json.loads(ac.read_utf8(input_file))"
             },
             {
-              "line": 143,
+              "line": 153,
               "text": "\"sourceFile\": input_file.as_posix(),"
             },
             {
-              "line": 147,
+              "line": 157,
               "text": "ac.write_json(output_file, result)"
             }
           ]

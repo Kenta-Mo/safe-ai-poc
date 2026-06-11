@@ -6,6 +6,8 @@ import unittest
 sys.path.insert(0, str(Path(__file__).parent))
 
 import common as ac
+import apply_approved_update_proposals as apply_proposals
+import generate_update_diffs as diffs
 import generate_update_proposals as proposals
 import register_proposed_subtasks as subtasks
 import structure_review_instructions as instructions
@@ -82,6 +84,41 @@ class F011WorkflowTest(unittest.TestCase):
         self.assertEqual(instructions.instruction_type(comment), "subtask_registration")
         self.assertEqual(instructions.target_field(comment), "subtask,implementation")
 
+    def test_decomposition_workflow_comment_is_structured(self):
+        comment = (
+            "フィーチャー、ストーリー、タスク と分解してから実装するように"
+            "ルールかスキルを構築して"
+        )
+
+        self.assertEqual(
+            instructions.instruction_type(comment),
+            "decomposition_workflow_rule",
+        )
+        self.assertEqual(
+            instructions.target_field(comment),
+            "decompositionWorkflow,implementation",
+        )
+        self.assertTrue(any("Feature" in rule for rule in ac.DECOMPOSITION_RULES))
+
+    def test_decomposition_workflow_proposal_includes_confirmation_tasks(self):
+        instruction = {
+            "issueKey": "SCRUM-29",
+            "issueSummary": "S-011-002 修正指示から更新案を生成できる",
+            "sourceCommentId": "10082",
+            "instructionType": "decomposition_workflow_rule",
+            "target": "decompositionWorkflow,implementation",
+            "instruction": "フィーチャー、ストーリー、タスク と分解してから実装する",
+        }
+
+        proposal = proposals.proposal_for_instruction(instruction, [])
+
+        self.assertEqual(proposal["proposalType"], "decomposition_workflow_rule")
+        self.assertGreaterEqual(len(proposal["proposedSubtasks"]), 3)
+        self.assertIn("Feature", proposal["proposedSubtasks"][0]["summary"])
+        self.assertTrue(
+            any("確認" in item for item in proposal["proposedAcceptanceCriteria"])
+        )
+
     def test_subtask_payload_uses_parent_and_subtask_type(self):
         proposal = {"sourceCommentId": "10078", "proposalType": "subtask_registration"}
         subtask = {
@@ -96,6 +133,44 @@ class F011WorkflowTest(unittest.TestCase):
         self.assertEqual(fields["issuetype"]["name"], "Subtask")
         self.assertEqual(fields["summary"], subtask["summary"])
         self.assertIn("ai-generated-subtask", fields["labels"])
+
+    def test_diff_review_guide_explains_where_and_what_to_check(self):
+        self.assertEqual(ac.DIFF_REVIEW_GUIDE["where"], "tmp/jira_update_diffs.json")
+        self.assertTrue(any("changes[].before" in item for item in ac.DIFF_REVIEW_GUIDE["checkFields"]))
+        self.assertTrue(any("changes[].after" in item for item in ac.DIFF_REVIEW_GUIDE["checkFields"]))
+
+    def test_diff_output_includes_subtask_candidates(self):
+        proposal = {
+            "issueKey": "SCRUM-29",
+            "issueSummary": "Sample",
+            "sourceCommentId": "10082",
+            "proposalType": "decomposition_workflow_rule",
+            "proposedDescription": "after description",
+            "proposedSubtasks": [{"summary": "Task", "description": "Do it"}],
+        }
+        snapshot = {
+            "summary": "Sample",
+            "descriptionText": "before description",
+            "jiraStatus": "AI作業中",
+        }
+
+        diff = diffs.diff_for_proposal_with_snapshot(proposal, snapshot)
+
+        self.assertEqual(diff["currentJiraStatus"], "AI作業中")
+        self.assertTrue(any(change["field"] == "subtaskCandidates" for change in diff["changes"]))
+
+    def test_approval_workflow_requires_human_evidence(self):
+        self.assertIsNotNone(apply_proposals.approval_error({"approved": False}))
+        self.assertEqual(
+            apply_proposals.approval_error({"approved": True}),
+            "approvedBy or approvalCommentId is required",
+        )
+        self.assertIsNone(
+            apply_proposals.approval_error(
+                {"approved": True, "approvalCommentId": "10084"}
+            )
+        )
+        self.assertEqual(ac.APPROVAL_WORKFLOW_SPEC["whoApproves"], "PO / SM")
 
 
 if __name__ == "__main__":

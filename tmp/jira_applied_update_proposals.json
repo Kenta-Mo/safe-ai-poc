@@ -1,5 +1,22 @@
 {
   "proposalsFile": "tmp/jira_update_proposals.json",
+  "usageSpec": {
+    "feature": "承認されたAI更新案だけをJiraへ反映する",
+    "whoApproves": "PO / SM",
+    "whoRuns": "AI / 連携スクリプト",
+    "when": "PO / SMが tmp/jira_update_diffs.json の差分を確認し、反映してよいと判断した後",
+    "purpose": "AI草案を人の確認なしにJiraへ直接反映しないため",
+    "approvalRequired": [
+      "approved = true",
+      "approvedBy または approvalCommentId が存在する",
+      "issueKey が存在する"
+    ],
+    "notAppliedWhen": [
+      "approved が true ではない",
+      "承認者または承認コメントの証跡がない",
+      "反映対象Issueが特定できない"
+    ]
+  },
   "approvalPolicy": {
     "approved": true,
     "requiredAnyOf": [
@@ -11,26 +28,11 @@
   "approvedCount": 0,
   "appliedCount": 0,
   "applied": [],
-  "skippedCount": 4,
+  "skippedCount": 1,
   "skipped": [
     {
-      "issueKey": "SCRUM-28",
-      "sourceCommentId": "10069",
-      "reason": "approved is not true"
-    },
-    {
       "issueKey": "SCRUM-29",
-      "sourceCommentId": "10070",
-      "reason": "approved is not true"
-    },
-    {
-      "issueKey": "SCRUM-30",
-      "sourceCommentId": "10071",
-      "reason": "approved is not true"
-    },
-    {
-      "issueKey": "SCRUM-31",
-      "sourceCommentId": "10072",
+      "sourceCommentId": "10082",
       "reason": "approved is not true"
     }
   ]

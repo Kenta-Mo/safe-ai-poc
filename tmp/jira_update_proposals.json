@@ -1,43 +1,15 @@
 {
   "instructionsFile": "tmp/jira_structured_review_instructions.json",
   "similarCapabilitiesFile": "tmp/similar_capabilities.json",
-  "total": 2,
+  "total": 1,
   "proposals": [
-    {
-      "issueKey": "SCRUM-28",
-      "issueSummary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
-      "sourceCommentId": "10077",
-      "instructionType": "quality_rule_update",
-      "target": "qualityRule,implementation",
-      "instruction": "必ずテストコードを実装してテストするようにルールを追加して",
-      "approved": false,
-      "reuseNotes": [
-        "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
-        "status_policy: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
-        "comment_ingestion: reuse scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
-        "instruction_structuring: reuse scripts/atlassian/structure_review_instructions.py, docs/3_feature_list.md",
-        "jira_description: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/structure_review_instructions.py",
-        "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
-        "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
-      ],
-      "proposalType": "quality_rule_update",
-      "proposedSummary": "S-011-001 JiraコメントをAI向け修正指示として構造化できる",
-      "proposedDescription": "コード変更時はテストコードの追加/更新とテスト実行を必須とし、Jiraコメントへ確認結果を残す。",
-      "proposedAcceptanceCriteria": [
-        "共通ルールとしてテスト必須方針を定義できる。",
-        "F-011ワークフローの自動テストでルールを検証できる。",
-        "対応コメントに実行したテスト結果を記録できる。"
-      ],
-      "proposedSubtasks": [],
-      "changeReason": "PO / SMコメントで、テストコード実装とテスト実行を必須化するよう求められたため。"
-    },
     {
       "issueKey": "SCRUM-29",
       "issueSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
-      "sourceCommentId": "10078",
-      "instructionType": "subtask_registration",
-      "target": "subtask,implementation",
-      "instruction": "サブタスク分解処理を使って実際にJiraに登録までしてみてほしい。どのチケットを題材にするかは考えて。",
+      "sourceCommentId": "10082",
+      "instructionType": "decomposition_workflow_rule",
+      "target": "decompositionWorkflow,implementation",
+      "instruction": "フィーチャー、ストーリー、タスク と分解してから実装するようにルールを追加して。 分解のステップで進捗を示し、適宜、人に確認するステップができるようにルールかスキルを構築して",
       "approved": false,
       "reuseNotes": [
         "jira_api: reuse scripts/atlassian/common.py, scripts/atlassian/process_ai_work_items.py, scripts/atlassian/review_ai_draft_backlog.py",
@@ -48,29 +20,30 @@
         "jira_update: reuse scripts/atlassian/common.py, scripts/atlassian/structure_review_instructions.py, scripts/atlassian/review_ai_draft_backlog.py",
         "story_registration: reuse scripts/atlassian/register_f010_stories.py, scripts/atlassian/register_f011_stories.py, docs/3_feature_list.md"
       ],
-      "proposalType": "subtask_registration",
+      "proposalType": "decomposition_workflow_rule",
       "proposedSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
-      "proposedDescription": "更新案JSONのproposedSubtasksを、親IssueのJira Subtaskとして登録する。 題材はサブタスク分解処理そのものを検証しやすいSCRUM-29とする。",
+      "proposedDescription": "実装前にFeature、Story、Taskへ分解し、進捗をTask単位で示す。 分解結果や判断が必要な箇所では、PO / SM / 業務担当者へ確認を依頼する。",
       "proposedAcceptanceCriteria": [
-        "親Issueを選定できる。",
-        "proposedSubtasksからJira Subtaskを作成できる。",
-        "同じSummaryのSubtaskが既にある場合は重複登録しない。"
+        "実装前にFeature、Story、Taskの分解結果を提示できる。",
+        "人に確認すべき論点と確認タイミングを示せる。",
+        "Task単位で進捗とテスト結果をJiraコメントへ残せる。",
+        "ローカルスキルとして再利用できる手順を保持できる。"
       ],
       "proposedSubtasks": [
         {
-          "summary": "サブタスク候補からJira登録Payloadを作成する",
-          "description": "proposedSubtasksのsummaryとdescriptionをJira Subtaskの作成Payloadへ変換する。"
+          "summary": "Featureとして提供価値と完了条件を整理する",
+          "description": "何の価値を出すか、対象工程、影響範囲、完了条件を整理する。"
         },
         {
-          "summary": "既存Subtaskとの重複を確認する",
-          "description": "親Issueのsubtasksを取得し、同じSummaryのSubtaskは作成しない。"
+          "summary": "StoryとしてRole・求めるもの・理由・受け入れ基準へ分解する",
+          "description": "利用者視点で確認可能なStoryに分け、必要な確認者を明確にする。"
         },
         {
-          "summary": "登録結果をJSONとJiraコメントに残す",
-          "description": "作成済み/スキップ済みのSubtaskをtmp配下のJSONとJiraコメントで確認できるようにする。"
+          "summary": "Taskとして調査・設計・実装・テスト・レビュー依頼へ分解する",
+          "description": "実装前に作業単位、進捗表示、確認ゲート、テスト方針を決める。"
         }
       ],
-      "changeReason": "PO / SMコメントで、サブタスク分解処理を実際にJira登録まで試すよう求められたため。"
+      "changeReason": "PO / SMコメントで、実装前の分解手順と人への確認ステップをルールまたはスキル化するよう求められたため。"
     }
   ]
 }

@@ -96,6 +96,7 @@ def main() -> int:
 
     result = {
         "proposalsFile": proposals_file.as_posix(),
+        "usageSpec": ac.APPROVAL_WORKFLOW_SPEC,
         "approvalPolicy": {
             "approved": True,
             "requiredAnyOf": ["approvedBy", "approvalCommentId"],

@@ -1,0 +1,40 @@
+対応しました。
+
+この機能は何か:
+- PO / SMが承認したAI更新案だけをJiraへ反映する機能です。
+- AIが作った草案を、そのままJira本文へ直接反映しないための安全装置です。
+
+いつ使うか:
+- AIが更新案を作成した後。
+- PO / SMが tmp/jira_update_diffs.json の差分を確認した後。
+- 「この内容ならJiraへ反映してよい」と判断した後。
+
+誰が使うか:
+- 承認する人: PO / SM
+- 実行する人: AI / 連携スクリプト
+
+何のために使うか:
+- AI草案を人の確認なしにJiraへ直接反映しないため。
+- 反映した変更について、承認者または承認コメントの証跡を残すため。
+
+反映条件:
+- approved = true
+- approvedBy または approvalCommentId が存在する
+- issueKey が存在する
+
+反映しない条件:
+- approved が true ではない
+- 承認者または承認コメントの証跡がない
+- 反映対象Issueが特定できない
+
+実装反映:
+- common.py に APPROVAL_WORKFLOW_SPEC を追加しました。
+- apply_approved_update_proposals.py の出力に usageSpec を追加しました。
+
+確認結果:
+- 現在の更新案は approved=false のため、Jira反映は0件、skip 1件でした。
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 12 tests OK
+- py_compile OK
+
+この対応後、SCRUM-31をSM・POチェックへ更新します。

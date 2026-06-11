@@ -143,6 +143,7 @@ def main() -> int:
         diffs.append(diff_for_proposal_with_snapshot(proposal, snapshot))
     result = {
         "proposalsFile": proposals_file.as_posix(),
+        "reviewGuide": ac.DIFF_REVIEW_GUIDE,
         "total": len(diffs),
         "diffs": diffs,
     }

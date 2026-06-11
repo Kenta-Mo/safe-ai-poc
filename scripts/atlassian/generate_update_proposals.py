@@ -52,7 +52,39 @@ def proposal_for_instruction(
         "reuseNotes": reuse_notes,
     }
 
-    if kind in {"reuse_check_and_implementation", "implementation_clarification"}:
+    if kind == "decomposition_workflow_rule":
+        base.update(
+            {
+                "proposalType": "decomposition_workflow_rule",
+                "proposedSummary": issue_summary,
+                "proposedDescription": (
+                    "実装前にFeature、Story、Taskへ分解し、進捗をTask単位で示す。"
+                    " 分解結果や判断が必要な箇所では、PO / SM / 業務担当者へ確認を依頼する。"
+                ),
+                "proposedAcceptanceCriteria": [
+                    "実装前にFeature、Story、Taskの分解結果を提示できる。",
+                    "人に確認すべき論点と確認タイミングを示せる。",
+                    "Task単位で進捗とテスト結果をJiraコメントへ残せる。",
+                    "ローカルスキルとして再利用できる手順を保持できる。",
+                ],
+                "proposedSubtasks": [
+                    {
+                        "summary": "Featureとして提供価値と完了条件を整理する",
+                        "description": "何の価値を出すか、対象工程、影響範囲、完了条件を整理する。",
+                    },
+                    {
+                        "summary": "StoryとしてRole・求めるもの・理由・受け入れ基準へ分解する",
+                        "description": "利用者視点で確認可能なStoryに分け、必要な確認者を明確にする。",
+                    },
+                    {
+                        "summary": "Taskとして調査・設計・実装・テスト・レビュー依頼へ分解する",
+                        "description": "実装前に作業単位、進捗表示、確認ゲート、テスト方針を決める。",
+                    },
+                ],
+                "changeReason": "PO / SMコメントで、実装前の分解手順と人への確認ステップをルールまたはスキル化するよう求められたため。",
+            }
+        )
+    elif kind in {"reuse_check_and_implementation", "implementation_clarification"}:
         base.update(
             {
                 "proposalType": "implementation_plan",
