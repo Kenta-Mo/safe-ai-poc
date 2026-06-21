@@ -314,6 +314,14 @@ JiraコメントやStatusをもとに、AIが修正指摘を取り込み、Featu
 - Feature / Story / TaskとIssue Keyの対応が残っている。
 - Jira実StatusとPOCレビューStatusの対応関係を含めてStatus遷移が追跡できる。
 
+| Story ID | Story | Role | 目的 | 受け入れ基準 |
+|---|---|---|---|---|
+| S-012-001 | USM元入力とJira Issueの対応を記録できる | AI / 連携スクリプト | Jira課題がどのUSM要素から作られたか説明したい | Jira Issueに元入力ファイルまたはConfluenceページ、USM Activity / Task / Story、生成元Feature IDを記録できる。 |
+| S-012-002 | AI生成内容とPO / SM修正内容を区別して記録できる | PO / SM / AI | AI草案と人の判断を分けて確認したい | AI生成時点のSummary / Description / 受け入れ基準と、PO / SMレビュー後の変更内容を別項目として追跡できる。 |
+| S-012-003 | Jira Status遷移とBacklog Ready判定を追跡できる | SM / AI | Backlog Readyになった根拠とタイミングを後から確認したい | Jira実Status、POCレビューStatus、Status遷移履歴、Backlog Ready判定日時、判定理由をJSONに出力できる。 |
+| S-012-004 | Feature / Story / TaskとIssue Keyの対応を一覧化できる | PO / SM / エンジニア | 計画、レビュー、実装の単位を横断して追跡したい | Feature / Story / Task、親子関係、関連Issue Key、Subtask Key、元入力、レビューコメントIDを一覧JSONで確認できる。 |
+| S-012-005 | 追跡結果をPOC評価用の証跡として出力できる | PO / SM / 業務担当者 | 変換品質や修正量を振り返り、POC評価に使いたい | 生成件数、修正件数、差し戻し件数、Backlog Ready化件数、未解決論点を集計して出力できる。 |
+
 ---
 
 ## 今後対象Feature
