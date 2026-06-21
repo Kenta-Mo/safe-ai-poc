@@ -1,0 +1,23 @@
+対応しました。
+
+Feature:
+- SCRUM-19 / F-012 AI変換からBacklog Readyまでの根拠を追跡できる
+
+実施内容:
+- docs/3_feature_list.md にF-012のStory分解を追加しました。
+- scripts/atlassian/register_f012_stories.py を追加しました。
+- F-012配下のStoryをJiraに登録し、SCRUM-19へRelatesリンクしました。
+
+登録したStory:
+- SCRUM-35 / S-012-001 USM元入力とJira Issueの対応を記録できる
+- SCRUM-36 / S-012-002 AI生成内容とPO / SM修正内容を区別して記録できる
+- SCRUM-37 / S-012-003 Jira Status遷移とBacklog Ready判定を追跡できる
+- SCRUM-38 / S-012-004 Feature / Story / TaskとIssue Keyの対応を一覧化できる
+- SCRUM-39 / S-012-005 追跡結果をPOC評価用の証跡として出力できる
+
+確認結果:
+- F-012 Story表のパース: 5件
+- py_compile OK
+- Jira登録: 5件作成
+
+この対応後、SCRUM-19をSM・POチェックへ更新します。

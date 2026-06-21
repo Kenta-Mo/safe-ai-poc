@@ -1,0 +1,37 @@
+{
+  "feature": "SCRUM-19",
+  "created": [
+    {
+      "storyId": "S-012-001",
+      "key": "SCRUM-35",
+      "summary": "S-012-001 USM元入力とJira Issueの対応を記録できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-35"
+    },
+    {
+      "storyId": "S-012-002",
+      "key": "SCRUM-36",
+      "summary": "S-012-002 AI生成内容とPO / SM修正内容を区別して記録できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-36"
+    },
+    {
+      "storyId": "S-012-003",
+      "key": "SCRUM-37",
+      "summary": "S-012-003 Jira Status遷移とBacklog Ready判定を追跡できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-37"
+    },
+    {
+      "storyId": "S-012-004",
+      "key": "SCRUM-38",
+      "summary": "S-012-004 Feature / Story / TaskとIssue Keyの対応を一覧化できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-38"
+    },
+    {
+      "storyId": "S-012-005",
+      "key": "SCRUM-39",
+      "summary": "S-012-005 追跡結果をPOC評価用の証跡として出力できる",
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-39"
+    }
+  ],
+  "updatedExisting": [],
+  "linkedExisting": []
+}
