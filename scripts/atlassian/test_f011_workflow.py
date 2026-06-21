@@ -9,6 +9,7 @@ import common as ac
 import apply_approved_update_proposals as apply_proposals
 import generate_update_diffs as diffs
 import generate_update_proposals as proposals
+import publish_update_review_request as review_request
 import register_proposed_subtasks as subtasks
 import structure_review_instructions as instructions
 
@@ -171,6 +172,58 @@ class F011WorkflowTest(unittest.TestCase):
             )
         )
         self.assertEqual(ac.APPROVAL_WORKFLOW_SPEC["whoApproves"], "PO / SM")
+
+    def test_review_means_comment_is_structured(self):
+        comment = "Jira反映前にPOやSMが内容を確認する手段はそもそもあるのか"
+
+        self.assertEqual(instructions.instruction_type(comment), "review_request_means")
+        self.assertEqual(instructions.target_field(comment), "reviewRequest,description")
+
+    def test_review_request_packet_explains_jira_review_means(self):
+        diffs_data = {
+            "diffs": [
+                {
+                    "issueKey": "SCRUM-31",
+                    "issueSummary": "承認された更新案をJiraへ反映できる",
+                    "sourceCommentId": "10090",
+                    "proposalType": "review_request_means",
+                    "approved": False,
+                    "changeReason": "PO / SM確認手段を明確にするため。",
+                    "currentJiraStatus": "AI作業中",
+                    "changes": [
+                        {
+                            "field": "description",
+                            "before": "before",
+                            "after": "after",
+                        }
+                    ],
+                }
+            ]
+        }
+
+        packet = review_request.review_packet_from_diffs(diffs_data)
+        body = review_request.review_comment_text(packet)
+
+        self.assertEqual(packet["reviewSpec"]["where"], "Jiraコメント")
+        self.assertIn("AI更新案レビュー依頼", body)
+        self.assertIn("approvedBy または approvalCommentId", body)
+        self.assertIn("SCRUM-31", body)
+
+    def test_review_request_proposal_includes_jira_comment_review_step(self):
+        instruction = {
+            "issueKey": "SCRUM-31",
+            "issueSummary": "S-011-004 承認された更新案をJiraへ反映できる",
+            "sourceCommentId": "10090",
+            "instructionType": "review_request_means",
+            "target": "reviewRequest,description",
+            "instruction": "Jira反映前にPOやSMが内容を確認する手段はあるのか",
+        }
+
+        proposal = proposals.proposal_for_instruction(instruction, [])
+
+        self.assertEqual(proposal["proposalType"], "review_request_means")
+        self.assertTrue(any("Jiraコメント" in item for item in proposal["proposedAcceptanceCriteria"]))
+        self.assertTrue(any("レビュー依頼コメント" in task["summary"] for task in proposal["proposedSubtasks"]))
 
 
 if __name__ == "__main__":

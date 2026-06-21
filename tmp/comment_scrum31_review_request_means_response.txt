@@ -1,0 +1,34 @@
+対応しました。
+
+結論:
+- Jira反映前にPO / SMが確認する手段は、Jiraコメントとして発行する「AI更新案レビュー依頼」です。
+- PO / SMはJira上で差分、変更理由、承認条件を確認できます。
+- ローカルJSONを直接見なくても、Jiraコメント上でレビューできます。
+
+実装内容:
+- common.py に REVIEW_REQUEST_SPEC を追加しました。
+- structure_review_instructions.py で今回のコメントを review_request_means として分類できるようにしました。
+- publish_update_review_request.py を追加しました。
+- tmp/jira_update_diffs.json から、PO / SM向けのレビュー依頼コメントを生成してJiraへ投稿できます。
+
+今回の投稿結果:
+- SCRUM-31 に「AI更新案レビュー依頼」コメントを投稿しました。
+- commentId: 10123
+
+確認できる内容:
+- 差分確認対象のIssue
+- 参照元コメントID
+- 変更対象フィールド
+- 現在値
+- 更新案
+- 変更理由
+- 承認してJira反映する条件
+- 未承認の更新案はJira本文へ反映されないこと
+
+確認結果:
+- python -m unittest scripts.atlassian.test_f011_workflow
+- 15 tests OK
+- py_compile OK
+- approved=false のため apply_approved_update_proposals.py では Jira反映0件、skip 1件でした。
+
+この対応後、SCRUM-31をSM・POチェックへ更新します。

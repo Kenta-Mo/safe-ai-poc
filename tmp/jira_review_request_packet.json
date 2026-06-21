@@ -1,0 +1,95 @@
+{
+  "issue": "SCRUM-31",
+  "diffFile": "tmp/jira_update_diffs.json",
+  "dryRun": false,
+  "packet": {
+    "reviewSpec": {
+      "feature": "AI更新案をJira反映前にPO / SMが確認できるようにする",
+      "where": "Jiraコメント",
+      "whoReviews": "PO / SM",
+      "whoPublishes": "AI / 連携スクリプト",
+      "when": "AIが更新案と差分JSONを生成した後、apply_approved_update_proposals.py を実行する前",
+      "purpose": "PO / SMがJira上で差分、変更理由、承認方法を確認できるようにするため",
+      "reviewCommentIncludes": [
+        "差分確認対象のIssue",
+        "参照元コメントID",
+        "変更対象フィールド",
+        "現在値",
+        "更新案",
+        "変更理由",
+        "承認する場合の条件",
+        "承認しない場合にJira本文へ反映されないこと"
+      ]
+    },
+    "approvalSpec": {
+      "feature": "承認されたAI更新案だけをJiraへ反映する",
+      "whoApproves": "PO / SM",
+      "whoRuns": "AI / 連携スクリプト",
+      "when": "PO / SMが tmp/jira_update_diffs.json の差分を確認し、反映してよいと判断した後",
+      "purpose": "AI草案を人の確認なしにJiraへ直接反映しないため",
+      "approvalRequired": [
+        "approved = true",
+        "approvedBy または approvalCommentId が存在する",
+        "issueKey が存在する"
+      ],
+      "notAppliedWhen": [
+        "approved が true ではない",
+        "承認者または承認コメントの証跡がない",
+        "反映対象Issueが特定できない"
+      ]
+    },
+    "reviewGuide": {
+      "where": "tmp/jira_update_diffs.json",
+      "who": "PO / SM / 業務担当者 / エンジニア",
+      "when": "AIが更新案を作った後、Jiraへ反映する前",
+      "purpose": "AIがJiraの何をどう変更しようとしているかを人が判断するため",
+      "checkFields": [
+        "issueKey: 差分対象のJira Issue",
+        "sourceCommentId: 差分の元になったレビューコメント",
+        "proposalType: 更新案の種類",
+        "changes[].field: 変更対象の項目",
+        "changes[].before: 現在のJira内容",
+        "changes[].after: AIが提案する変更後内容",
+        "changeReason: 変更理由",
+        "currentJiraStatus: 差分生成時点のJira Status",
+        "subtaskCandidates: Jira登録前のSubtask候補"
+      ]
+    },
+    "total": 1,
+    "items": [
+      {
+        "issueKey": "SCRUM-31",
+        "issueSummary": "S-011-004 承認された更新案をJiraへ反映できる",
+        "sourceCommentId": "10090",
+        "proposalType": "review_request_means",
+        "approved": false,
+        "changeReason": "PO / SMコメントで、Jira反映前の確認手段が必要と指摘されたため。",
+        "currentJiraStatus": "AI作業中",
+        "changes": [
+          {
+            "field": "description",
+            "before": "JiraレビューStatus: Jira実Statusを正として判定 現在のJira実Status: SM・POチェック POCレビューStatus: SM・POチェック recommendedAction: waitForReview Story ID: S-011-004 Related Feature: SCRUM-18 / F-011 PO / SMの指摘を取り込んでAI草案を改善できる Role: AI / 連携スクリプト 目的: PO / SMが確認した更新案だけをJiraへ反映したい Story 承認された更新案をJiraへ反映できる 受け入れ基準 approved=trueの更新案だけをJiraへ反映できる。反映後に対応コメントを投稿できる。対象IssueをSM・POチェックへ更新できる。 トレーサビリティ Source: docs/3_feature_list.md Generated for F-011 story decomposition. Linked to SCRUM-18 by Relates issue link.",
+            "after": "Jira反映前にPO / SMがJiraコメント上で差分、変更理由、承認条件を確認できるレビュー依頼を発行する。"
+          },
+          {
+            "field": "acceptanceCriteria",
+            "before": "See current Jira description.",
+            "after": "[\"Jiraコメント上で差分確認対象と変更理由を確認できる。\", \"承認してJira反映する条件を確認できる。\", \"未承認の更新案はJira本文へ反映されないことを確認できる。\"]"
+          },
+          {
+            "field": "subtaskCandidates",
+            "before": "[]",
+            "after": "[{\"summary\": \"PO / SM向けレビュー依頼コメントを生成する\", \"description\": \"差分JSONから変更対象、現在値、更新案、変更理由、承認条件をJiraコメントに整形する。\"}, {\"summary\": \"レビュー依頼コメントをJiraへ投稿する\", \"description\": \"PO / SMがJira上で内容確認できるよう、対象Issueへレビュー依頼コメントを投稿する。\"}, {\"summary\": \"未承認更新案が反映されないことを確認する\", \"description\": \"approved=falseの更新案はapply処理でスキップされることを確認する。\"}]"
+          }
+        ]
+      }
+    ]
+  },
+  "bodyText": "AI更新案レビュー依頼\n\n目的:\n- PO / SMがJira上で差分、変更理由、承認方法を確認できるようにするため\n\n確認する人:\n- PO / SM\n\n確認する場所:\n- Jiraコメント\n\n承認してJira反映する条件:\n- approved = true\n- approvedBy または approvalCommentId が存在する\n- issueKey が存在する\n\n注意:\n- approved=true だけでは反映しません。\n- approvedBy または approvalCommentId の証跡が必要です。\n- 未承認の更新案はJira本文へ反映されません。\n\nレビュー対象:\n- Issue: SCRUM-31 S-011-004 承認された更新案をJiraへ反映できる\n  - sourceCommentId: 10090\n  - proposalType: review_request_means\n  - currentJiraStatus: AI作業中\n  - changeReason: PO / SMコメントで、Jira反映前の確認手段が必要と指摘されたため。\n  - changes:\n    - field: description\n      before: JiraレビューStatus: Jira実Statusを正として判定 現在のJira実Status: SM・POチェック POCレビューStatus: SM・POチェック recommendedAction: waitForReview Story ID: S-011-004 Related Feature: SCRUM-18 / F-011 PO / SMの指摘を取り込んでAI草案を改善できる Role: AI / 連携スクリプト 目的: PO / SMが確認した更新案だけをJiraへ反映したい Story 承認された更新案をJiraへ反映できる 受け入れ基準 approved=trueの更新案だけをJiraへ反映できる。反映後に対応コメントを投稿できる。対象IssueをSM・POチェックへ更新できる。 トレーサビリティ Source: docs/3_feature_list.md Generated for F-011 story decomposition. Linked to SCRUM-18 by Relates issue link.\n      after: Jira反映前にPO / SMがJiraコメント上で差分、変更理由、承認条件を確認できるレビュー依頼を発行する。\n    - field: acceptanceCriteria\n      before: See current Jira description.\n      after: [\"Jiraコメント上で差分確認対象と変更理由を確認できる。\", \"承認してJira反映する条件を確認できる。\", \"未承認の更新案はJira本文へ反映されないことを確認できる。\"]\n    - field: subtaskCandidates\n      before: []\n      after: [{\"summary\": \"PO / SM向けレビュー依頼コメントを生成する\", \"description\": \"差分JSONから変更対象、現在値、更新案、変更理由、承認条件をJiraコメントに整形する。\"}, {\"summary\": \"レビュー依頼コメントをJiraへ投稿する\", \"description\": \"PO / SMがJira上で内容確認できるよう、対象Issueへレビュー依頼コメントを投稿する。\"}, {\"summary\": \"未承認更新案が反映されないことを確認する\", \"description\": \"approved=falseの更新案はapply処理でスキップされることを確認する。\"}]",
+  "publishedComment": {
+    "issue": "SCRUM-31",
+    "commentId": "10123",
+    "created": "2026-06-21T10:53:19.133+0900",
+    "updated": "2026-06-21T10:53:19.133+0900"
+  }
+}

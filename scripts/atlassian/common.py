@@ -86,6 +86,25 @@ APPROVAL_WORKFLOW_SPEC = {
     ],
 }
 
+REVIEW_REQUEST_SPEC = {
+    "feature": "AI更新案をJira反映前にPO / SMが確認できるようにする",
+    "where": "Jiraコメント",
+    "whoReviews": "PO / SM",
+    "whoPublishes": "AI / 連携スクリプト",
+    "when": "AIが更新案と差分JSONを生成した後、apply_approved_update_proposals.py を実行する前",
+    "purpose": "PO / SMがJira上で差分、変更理由、承認方法を確認できるようにするため",
+    "reviewCommentIncludes": [
+        "差分確認対象のIssue",
+        "参照元コメントID",
+        "変更対象フィールド",
+        "現在値",
+        "更新案",
+        "変更理由",
+        "承認する場合の条件",
+        "承認しない場合にJira本文へ反映されないこと",
+    ],
+}
+
 
 def configure_stdio() -> None:
     if hasattr(sys.stdout, "reconfigure"):

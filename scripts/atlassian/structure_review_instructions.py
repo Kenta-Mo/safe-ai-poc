@@ -20,6 +20,10 @@ import common as ac
 
 
 def instruction_type(comment: str) -> str:
+    if all(word in comment for word in ["確認", "手段"]) and any(
+        word in comment for word in ["PO", "SM", "反映前", "Jira反映前"]
+    ):
+        return "review_request_means"
     if all(word in comment for word in ["フィーチャー", "ストーリー", "タスク"]) and any(
         word in comment for word in ["分解", "ルール", "スキル"]
     ):
@@ -47,6 +51,10 @@ def instruction_type(comment: str) -> str:
 
 def target_field(comment: str) -> str:
     targets: list[str] = []
+    if all(word in comment for word in ["確認", "手段"]) and any(
+        word in comment for word in ["PO", "SM", "反映前", "Jira反映前"]
+    ):
+        targets.append("reviewRequest")
     if all(word in comment for word in ["フィーチャー", "ストーリー", "タスク"]) and any(
         word in comment for word in ["分解", "ルール", "スキル"]
     ):
@@ -76,6 +84,8 @@ def normalize_instruction(comment: str) -> str:
 
 
 def recommended_update_hint(kind: str, comment: str) -> str:
+    if kind == "review_request_means":
+        return "Jira反映前にPO / SMがJiraコメント上で差分、変更理由、承認条件を確認できるレビュー依頼を発行する。"
     if kind == "decomposition_workflow_rule":
         return "実装前にFeature、Story、Taskへ分解し、分解結果と進捗を提示して必要な確認ポイントで人にレビューを依頼する。"
     if kind == "quality_rule_update":
