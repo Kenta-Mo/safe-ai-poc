@@ -17,6 +17,34 @@ FEATURE_KEY = "SCRUM-19"
 FEATURE_TITLE = "F-012 AI変換からBacklog Readyまでの根拠を追跡できる"
 STORY_ISSUE_TYPE_ID = "10004"
 
+USM_SOURCE_MAPPING = {
+    "S-012-001": {
+        "activity": "PIプラン準備",
+        "task": "USM更新 / Feature整理",
+        "story": "AI / 連携スクリプトとして、Jira課題がどのUSM要素から作られたか説明したい",
+    },
+    "S-012-002": {
+        "activity": "PIプランニング / Backlog Refinement",
+        "task": "Draft Plan Review / Story分解",
+        "story": "PO / SMとして、AI草案と人の判断を分けて確認したい",
+    },
+    "S-012-003": {
+        "activity": "Backlog Refinement",
+        "task": "優先順位確認 / Backlog Ready判定",
+        "story": "SMとして、Backlog Readyになった根拠とタイミングを後から確認したい",
+    },
+    "S-012-004": {
+        "activity": "PIプランニング / Iteration Plan",
+        "task": "ストーリーのiteration配置 / タスク分解",
+        "story": "PO / SM / エンジニアとして、計画、レビュー、実装の単位を横断して追跡したい",
+    },
+    "S-012-005": {
+        "activity": "I&A",
+        "task": "定量評価 / 改善バックログ登録",
+        "story": "PO / SM / 業務担当者として、変換品質や修正量を振り返り、POC評価に使いたい",
+    },
+}
+
 
 def parse_f012_stories(source_file: Path) -> list[dict[str, str]]:
     markdown = ac.read_utf8(source_file)
@@ -61,6 +89,7 @@ def jira_description(
     source_file: Path,
     jira_status: str | None = None,
 ) -> dict[str, Any]:
+    source_mapping = USM_SOURCE_MAPPING.get(story["story_id"], {})
     return ac.adf_doc(
         [
             ac.paragraph("JiraレビューStatus: Jira実Statusを正として判定"),
@@ -81,6 +110,9 @@ def jira_description(
             ac.bullet_list(
                 [
                     f"Source: {source_file.as_posix()}",
+                    f"USM Activity: {source_mapping.get('activity', '未設定')}",
+                    f"USM Task: {source_mapping.get('task', '未設定')}",
+                    f"USM Story: {source_mapping.get('story', story['summary'])}",
                     "Generated for F-012 story decomposition.",
                     f"Linked to {FEATURE_KEY} by Relates issue link.",
                 ]

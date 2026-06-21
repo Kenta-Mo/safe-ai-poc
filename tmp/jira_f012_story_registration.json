@@ -1,6 +1,7 @@
 {
   "feature": "SCRUM-19",
-  "created": [
+  "created": [],
+  "updatedExisting": [
     {
       "storyId": "S-012-001",
       "key": "SCRUM-35",
@@ -32,6 +33,5 @@
       "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-39"
     }
   ],
-  "updatedExisting": [],
   "linkedExisting": []
 }
