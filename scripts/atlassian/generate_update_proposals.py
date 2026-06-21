@@ -52,7 +52,38 @@ def proposal_for_instruction(
         "reuseNotes": reuse_notes,
     }
 
-    if kind == "decomposition_workflow_rule":
+    if kind == "review_request_means":
+        base.update(
+            {
+                "proposalType": "review_request_means",
+                "proposedSummary": issue_summary,
+                "proposedDescription": (
+                    "Jira反映前にPO / SMがJiraコメント上で差分、変更理由、承認条件を確認できる"
+                    "レビュー依頼を発行する。"
+                ),
+                "proposedAcceptanceCriteria": [
+                    "Jiraコメント上で差分確認対象と変更理由を確認できる。",
+                    "承認してJira反映する条件を確認できる。",
+                    "未承認の更新案はJira本文へ反映されないことを確認できる。",
+                ],
+                "proposedSubtasks": [
+                    {
+                        "summary": "PO / SM向けレビュー依頼コメントを生成する",
+                        "description": "差分JSONから変更対象、現在値、更新案、変更理由、承認条件をJiraコメントに整形する。",
+                    },
+                    {
+                        "summary": "レビュー依頼コメントをJiraへ投稿する",
+                        "description": "PO / SMがJira上で内容確認できるよう、対象Issueへレビュー依頼コメントを投稿する。",
+                    },
+                    {
+                        "summary": "未承認更新案が反映されないことを確認する",
+                        "description": "approved=falseの更新案はapply処理でスキップされることを確認する。",
+                    },
+                ],
+                "changeReason": "PO / SMコメントで、Jira反映前の確認手段が必要と指摘されたため。",
+            }
+        )
+    elif kind == "decomposition_workflow_rule":
         base.update(
             {
                 "proposalType": "decomposition_workflow_rule",

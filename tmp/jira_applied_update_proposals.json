@@ -31,8 +31,8 @@
   "skippedCount": 1,
   "skipped": [
     {
-      "issueKey": "SCRUM-29",
-      "sourceCommentId": "10082",
+      "issueKey": "SCRUM-31",
+      "sourceCommentId": "10090",
       "reason": "approved is not true"
     }
   ]

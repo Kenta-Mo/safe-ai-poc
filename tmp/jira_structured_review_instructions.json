@@ -3,64 +3,64 @@
   "total": 1,
   "instructions": [
     {
-      "issueKey": "SCRUM-29",
-      "issueSummary": "S-011-002 修正指示からFeature / Story / Taskの更新案を生成できる",
+      "issueKey": "SCRUM-31",
+      "issueSummary": "S-011-004 承認された更新案をJiraへ反映できる",
       "issueType": "ストーリー",
       "jiraStatus": "AI作業中",
       "reviewStatus": "AI作業中",
       "recommendedAction": "workRequired",
-      "sourceCommentId": "10082",
-      "sourceCommentCreated": "2026-06-12T00:22:53.653+0900",
+      "sourceCommentId": "10090",
+      "sourceCommentCreated": "2026-06-12T01:43:48.982+0900",
       "sourceCommentAuthor": "望月賢太",
-      "target": "decompositionWorkflow,implementation",
-      "instructionType": "decomposition_workflow_rule",
-      "instruction": "フィーチャー、ストーリー、タスク と分解してから実装するようにルールを追加して。 分解のステップで進捗を示し、適宜、人に確認するステップができるようにルールかスキルを構築して",
-      "recommendedUpdateHint": "実装前にFeature、Story、Taskへ分解し、分解結果と進捗を提示して必要な確認ポイントで人にレビューを依頼する。",
+      "target": "reviewRequest,description",
+      "instructionType": "review_request_means",
+      "instruction": "PO / SMが確認した更新案だけをJiraへ反映したい とあるが、Jira反映前にPOやSMが内容を確認する手段はそもそもあるのか",
+      "recommendedUpdateHint": "Jira反映前にPO / SMがJiraコメント上で差分、変更理由、承認条件を確認できるレビュー依頼を発行する。",
       "statusHistory": [
         {
-          "created": "2026-06-11T22:50:33.431+0900",
+          "created": "2026-06-11T22:53:52.449+0900",
           "author": "望月賢太",
           "from": "To Do",
           "to": "AI作業中"
         },
         {
-          "created": "2026-06-11T22:55:59.170+0900",
+          "created": "2026-06-11T22:59:26.320+0900",
           "author": "望月賢太",
           "from": "AI作業中",
           "to": "SM・POチェック"
         },
         {
-          "created": "2026-06-11T23:29:38.101+0900",
+          "created": "2026-06-11T23:32:02.635+0900",
           "author": "望月賢太",
           "from": "SM・POチェック",
           "to": "AI作業中"
         },
         {
-          "created": "2026-06-11T23:38:19.089+0900",
+          "created": "2026-06-11T23:38:19.233+0900",
           "author": "望月賢太",
           "from": "AI作業中",
           "to": "SM・POチェック"
         },
         {
-          "created": "2026-06-11T23:51:23.584+0900",
+          "created": "2026-06-12T00:25:08.399+0900",
           "author": "望月賢太",
           "from": "SM・POチェック",
           "to": "AI作業中"
         },
         {
-          "created": "2026-06-11T23:55:54.888+0900",
+          "created": "2026-06-12T00:31:06.515+0900",
           "author": "望月賢太",
           "from": "AI作業中",
           "to": "SM・POチェック"
         },
         {
-          "created": "2026-06-12T00:21:31.342+0900",
+          "created": "2026-06-12T01:43:14.764+0900",
           "author": "望月賢太",
           "from": "SM・POチェック",
           "to": "AI作業中"
         }
       ],
-      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-29"
+      "url": "https://1996kenta0510.atlassian.net/browse/SCRUM-31"
     }
   ]
 }
